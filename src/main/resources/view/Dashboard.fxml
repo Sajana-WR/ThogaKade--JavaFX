@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="543.0" prefWidth="747.0" styleClass="dashboard" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.DashboardController">
+
+    <children>
+
+        <Label alignment="CENTER" layoutX="73.5" layoutY="35.0" prefHeight="70.0" prefWidth="600.0" styleClass="dashboard-title" text="THOGA KADE" />
+
+        <Label alignment="CENTER" layoutX="73.5" layoutY="105.0" prefWidth="600.0" styleClass="dashboard-subtitle" text="Shop Management System" />
+
+        <JFXButton fx:id="btnCustomer" layoutX="223.5" layoutY="180.0" onAction="#btnCustomerOnAction" styleClass="menu-button" text="Customer Management" />
+
+        <JFXButton fx:id="btnItem" layoutX="223.5" layoutY="250.0" onAction="#btnItemOnAction" styleClass="menu-button" text="Item Management" />
+
+        <JFXButton fx:id="btnOrder" layoutX="223.5" layoutY="320.0" onAction="#btnOrderOnAction" styleClass="menu-button" text="Order Management" />
+
+        <JFXButton fx:id="btnOrderDetail" layoutX="223.5" layoutY="390.0" onAction="#btnOrderDetailOnAction" styleClass="menu-button" text="Order Detail Management" />
+
+    </children>
+
+</AnchorPane>

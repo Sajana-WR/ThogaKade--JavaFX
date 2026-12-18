@@ -1,0 +1,992 @@
+
+/* ======================================
+   THOGA KADE - RED & BLACK THEME
+   ====================================== */
+
+/* Main Background */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+    -fx-background-color: #f5f5f5;
+    -fx-accent: #dc2626;
+    -fx-focus-color: #dc2626;
+    -fx-faint-focus-color: transparent;
+}
+
+/* Labels */
+
+.label {
+    -fx-text-fill: #27272a;
+}
+
+.field-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #27272a;
+}
+
+/* Main Headline */
+
+.page-title {
+    -fx-background-color: linear-gradient(
+            to right,
+            #09090b,
+            #450a0a,
+            #991b1b,
+            #dc2626
+    );
+
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 8;
+
+    -fx-effect: dropshadow(
+            gaussian, #00000035, 12, 0, 0, 4
+    );
+}
+
+/* Text Fields */
+
+.text-field,
+.jfx-text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+    -fx-border-color: #d4d4d8;
+    -fx-border-radius: 7;
+    -fx-border-width: 1;
+    -fx-padding: 7 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #18181b;
+    -fx-prompt-text-fill: #a1a1aa;
+}
+
+.text-field:hover,
+.jfx-text-field:hover {
+    -fx-border-color: #a1a1aa;
+}
+
+.text-field:focused,
+.jfx-text-field:focused {
+    -fx-border-color: #dc2626;
+    -fx-border-width: 1.5;
+}
+
+.jfx-text-field {
+    -jfx-focus-color: #dc2626;
+    -jfx-unfocus-color: transparent;
+}
+
+/* Common Button Style */
+
+.button {
+    -fx-background-color: #18181b;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-min-height: 38;
+    -fx-cursor: hand;
+
+    -fx-effect: dropshadow(
+            gaussian, #00000025, 6, 0, 0, 2
+    );
+}
+
+.button:hover {
+    -fx-background-color: #3f3f46;
+}
+
+.button:pressed {
+    -fx-opacity: 0.80;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Add Button */
+
+.button.btn-add {
+    -fx-background-color: #dc2626;
+}
+
+.button.btn-add:hover {
+    -fx-background-color: #b91c1c;
+}
+
+/* Update Button */
+
+.button.btn-update {
+    -fx-background-color: #18181b;
+}
+
+.button.btn-update:hover {
+    -fx-background-color: #3f3f46;
+}
+
+/* Delete Button */
+
+.button.btn-delete {
+    -fx-background-color: #991b1b;
+}
+
+.button.btn-delete:hover {
+    -fx-background-color: #7f1d1d;
+}
+
+/* View Button */
+
+.button.btn-view {
+    -fx-background-color: #27272a;
+}
+
+.button.btn-view:hover {
+    -fx-background-color: #52525b;
+}
+
+/* Additional Reusable Buttons */
+
+.button.btn-clear,
+.button.btn-back {
+    -fx-background-color: #52525b;
+}
+
+.button.btn-clear:hover,
+.button.btn-back:hover {
+    -fx-background-color: #3f3f46;
+}
+
+/* Table View */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #d4d4d8;
+    -fx-border-radius: 8;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Table Header */
+
+.table-view .column-header-background {
+    -fx-background-color: #18181b;
+    -fx-background-radius: 7 7 0 0;
+    -fx-border-color: transparent transparent #dc2626 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 38px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-alignment: center;
+}
+
+.table-view .column-header .arrow {
+    -fx-background-color: white;
+}
+
+/* Table Rows */
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 34px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f4f4f5;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #fee2e2;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #b91c1c;
+}
+
+.table-cell {
+    -fx-text-fill: #27272a;
+    -fx-alignment: center;
+    -fx-font-size: 13px;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Empty Table Message */
+
+.table-view .placeholder .label {
+    -fx-text-fill: #71717a;
+    -fx-font-size: 14px;
+}
+
+/* Scroll Bar */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #a1a1aa;
+    -fx-background-radius: 8;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #dc2626;
+}
+
+/* Reusable Cards and Sidebar */
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+}
+
+.sidebar {
+    -fx-background-color: #18181b;
+}
+
+.sidebar .label {
+    -fx-text-fill: white;
+}
+/* ==============================
+   DASHBOARD DESIGN
+   ============================== */
+
+.dashboard {
+    -fx-background-color: #09090b;
+    -fx-background-image: url("../img/background.png");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Dashboard Heading */
+
+.dashboard .dashboard-title {
+    -fx-font-size: 46px;
+    -fx-font-weight: bold;
+    -fx-text-fill: linear-gradient(
+            to right, #ffffff, #ff4444
+    );
+    -fx-effect: dropshadow(
+            gaussian, #dc262655, 15, 0, 0, 3
+    );
+}
+
+/* Subtitle */
+
+.dashboard .dashboard-subtitle {
+    -fx-font-size: 18px;
+    -fx-text-fill: #d4d4d8;
+}
+
+/* Dashboard Buttons */
+
+.dashboard .menu-button {
+    -fx-background-color: linear-gradient(
+            to right, #991b1b, #dc2626
+    );
+
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+
+    -fx-pref-width: 300px;
+    -fx-pref-height: 50px;
+
+    -fx-background-radius: 10;
+    -fx-border-color: #ef4444;
+    -fx-border-radius: 10;
+
+    -fx-cursor: hand;
+
+    -fx-effect: dropshadow(
+            gaussian, #00000080, 12, 0, 0, 4
+    );
+}
+
+.dashboard .menu-button:hover {
+    -fx-background-color: #ef4444;
+    -fx-border-color: #ffffff;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.dashboard .menu-button:pressed {
+    -fx-background-color: #7f1d1d;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+
+/* ======================================
+   ITEM MANAGEMENT - RED & BLACK THEME
+   ====================================== */
+
+.item-management {
+    -fx-background-color: #f5f5f5;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Colourful Headline */
+
+.item-management .page-title {
+    -fx-background-color: linear-gradient(
+            to right, #09090b, #450a0a, #991b1b, #dc2626
+    );
+    -fx-text-fill: white;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, #00000035, 12, 0, 0, 4);
+}
+
+/* Field Labels */
+
+.item-management .field-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #27272a;
+}
+
+/* Text Fields */
+
+.item-management .jfx-text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #d4d4d8;
+    -fx-font-size: 14px;
+    -fx-padding: 8 12;
+    -fx-text-fill: #18181b;
+    -fx-prompt-text-fill: #a1a1aa;
+    -jfx-focus-color: #dc2626;
+    -jfx-unfocus-color: transparent;
+}
+
+.item-management .jfx-text-field:focused {
+    -fx-border-color: #dc2626;
+    -fx-border-width: 1.5;
+}
+
+/* Common Button Design */
+
+.item-management .jfx-button {
+    -fx-background-color: #18181b;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #00000030, 8, 0, 0, 3);
+}
+
+/* Add Button */
+
+.item-management .btn-add {
+    -fx-background-color: #dc2626;
+}
+
+.item-management .btn-add:hover {
+    -fx-background-color: #ef4444;
+}
+
+/* Update Button */
+
+.item-management .btn-update {
+    -fx-background-color: #18181b;
+}
+
+.item-management .btn-update:hover {
+    -fx-background-color: #3f3f46;
+}
+
+/* Delete Button */
+
+.item-management .btn-delete {
+    -fx-background-color: #991b1b;
+}
+
+.item-management .btn-delete:hover {
+    -fx-background-color: #7f1d1d;
+}
+
+/* View Button */
+
+.item-management .btn-view {
+    -fx-background-color: #27272a;
+}
+
+.item-management .btn-view:hover {
+    -fx-background-color: #52525b;
+}
+
+/* Button Press Effect */
+
+.item-management .jfx-button:pressed {
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+    -fx-opacity: 0.85;
+}
+
+/* Table View */
+
+.item-management .table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #d4d4d8;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Table Header */
+
+.item-management .table-view .column-header-background {
+    -fx-background-color: #18181b;
+    -fx-background-radius: 7 7 0 0;
+    -fx-border-color: transparent transparent #dc2626 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.item-management .table-view .column-header,
+.item-management .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+
+.item-management .table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Table Rows */
+
+.item-management .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 36px;
+}
+
+.item-management .table-row-cell:odd {
+    -fx-background-color: #f4f4f5;
+}
+
+.item-management .table-row-cell:filled:hover {
+    -fx-background-color: #fee2e2;
+}
+
+.item-management .table-row-cell:filled:selected {
+    -fx-background-color: #b91c1c;
+}
+
+.item-management .table-cell {
+    -fx-text-fill: #27272a;
+    -fx-font-size: 14px;
+    -fx-alignment: center;
+}
+
+.item-management .table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Empty Table Message */
+
+.item-management .table-view .placeholder .label {
+    -fx-text-fill: #71717a;
+    -fx-font-size: 14px;
+}
+
+
+/* ======================================
+   CUSTOMER MANAGEMENT - RED & BLACK
+   ====================================== */
+
+.customer-management {
+    -fx-background-color: #f5f5f5;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Read-only Customer ID */
+
+.customer-management .readonly-field {
+    -fx-background-color: #e4e4e7;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #a1a1aa;
+    -fx-text-fill: #52525b;
+    -fx-font-weight: bold;
+}
+
+/* ComboBox Design */
+
+.customer-management .jfx-combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #d4d4d8;
+    -fx-border-width: 1;
+    -fx-font-size: 13px;
+    -fx-padding: 4 10;
+
+    -jfx-focus-color: #dc2626;
+    -jfx-unfocus-color: transparent;
+}
+
+.customer-management .jfx-combo-box:hover {
+    -fx-border-color: #a1a1aa;
+}
+
+.customer-management .jfx-combo-box:focused {
+    -fx-border-color: #dc2626;
+    -fx-border-width: 1.5;
+}
+
+/* ComboBox Arrow */
+
+.customer-management .combo-box .arrow {
+    -fx-background-color: #991b1b;
+}
+
+/* ComboBox Dropdown */
+
+.customer-management .combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #d4d4d8;
+}
+
+.customer-management .combo-box-popup .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #27272a;
+    -fx-padding: 8 10;
+}
+
+.customer-management .combo-box-popup .list-cell:hover {
+    -fx-background-color: #fee2e2;
+}
+
+.customer-management .combo-box-popup .list-cell:selected {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+}
+
+/* DatePicker Design */
+
+.customer-management .date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #d4d4d8;
+    -fx-border-width: 1;
+}
+
+.customer-management .date-picker:focused {
+    -fx-border-color: #dc2626;
+}
+
+/* DatePicker Text Field */
+
+.customer-management .date-picker .text-field {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-font-size: 13px;
+}
+
+/* Calendar Button */
+
+.customer-management .date-picker .arrow-button {
+    -fx-background-color: #991b1b;
+    -fx-background-radius: 0 7 7 0;
+    -fx-cursor: hand;
+}
+
+.customer-management .date-picker .arrow-button:hover {
+    -fx-background-color: #dc2626;
+}
+
+.customer-management .date-picker .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+/* Calendar Header */
+
+.customer-management .date-picker-popup .month-year-pane {
+    -fx-background-color: #18181b;
+}
+
+.customer-management .date-picker-popup .month-year-pane .label {
+    -fx-text-fill: white;
+}
+
+.customer-management .date-picker-popup .spinner .button {
+    -fx-background-color: transparent;
+    -fx-effect: null;
+    -fx-min-height: 0;
+}
+
+.customer-management .date-picker-popup .spinner .left-arrow,
+.customer-management .date-picker-popup .spinner .right-arrow {
+    -fx-background-color: white;
+}
+
+/* Calendar Dates */
+
+.customer-management .date-picker-popup .day-cell:hover {
+    -fx-background-color: #fee2e2;
+}
+
+.customer-management .date-picker-popup .selected {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+}
+
+/* ======================================
+   ITEM MANAGEMENT - ADDITIONAL STYLES
+   ====================================== */
+
+/* Read-only Item Code */
+
+.item-management .readonly-field {
+    -fx-background-color: #e4e4e7;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #a1a1aa;
+    -fx-text-fill: #52525b;
+    -fx-font-weight: bold;
+}
+
+.item-management .readonly-field:focused {
+    -fx-border-color: #a1a1aa;
+    -fx-border-width: 1;
+}
+
+/* Clear Button */
+
+.item-management .btn-clear {
+    -fx-background-color: #52525b;
+    -fx-text-fill: white;
+}
+
+.item-management .btn-clear:hover {
+    -fx-background-color: #71717a;
+}
+
+/* Back Button */
+
+.item-management .btn-back {
+    -fx-background-color: #27272a;
+    -fx-text-fill: white;
+}
+
+.item-management .btn-back:hover {
+    -fx-background-color: #52525b;
+}
+
+/* ======================================
+   ORDER MANAGEMENT - RED & BLACK THEME
+   ====================================== */
+
+.order-management {
+    -fx-background-color: #f5f5f5;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Read-only Fields */
+
+.order-management .readonly-field {
+    -fx-background-color: #e4e4e7;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #a1a1aa;
+    -fx-text-fill: #52525b;
+    -fx-font-weight: bold;
+}
+
+.order-management .readonly-field:focused {
+    -fx-border-color: #a1a1aa;
+    -fx-border-width: 1;
+}
+
+/* Customer ComboBox */
+
+.order-management .jfx-combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #d4d4d8;
+    -fx-border-width: 1;
+    -fx-font-size: 14px;
+    -fx-padding: 4 10;
+    -jfx-focus-color: #dc2626;
+    -jfx-unfocus-color: transparent;
+}
+
+.order-management .jfx-combo-box:focused {
+    -fx-border-color: #dc2626;
+    -fx-border-width: 1.5;
+}
+
+.order-management .combo-box .arrow {
+    -fx-background-color: #991b1b;
+}
+
+/* ComboBox Dropdown */
+
+.order-management .combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #d4d4d8;
+}
+
+.order-management .combo-box-popup .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #27272a;
+    -fx-padding: 8 10;
+}
+
+.order-management .combo-box-popup .list-cell:hover {
+    -fx-background-color: #fee2e2;
+}
+
+.order-management .combo-box-popup .list-cell:selected {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+}
+
+/* DatePicker */
+
+.order-management .date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #d4d4d8;
+}
+
+.order-management .date-picker:focused {
+    -fx-border-color: #dc2626;
+}
+
+.order-management .date-picker .text-field {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-font-size: 14px;
+}
+
+.order-management .date-picker .arrow-button {
+    -fx-background-color: #991b1b;
+    -fx-background-radius: 0 7 7 0;
+    -fx-cursor: hand;
+}
+
+.order-management .date-picker .arrow-button:hover {
+    -fx-background-color: #dc2626;
+}
+
+.order-management .date-picker .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+/* Manage Order Details Button */
+
+.order-management .btn-order-details {
+    -fx-background-color: linear-gradient(
+            to right, #991b1b, #dc2626
+    );
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.order-management .btn-order-details:hover {
+    -fx-background-color: #ef4444;
+}
+
+.order-management .btn-order-details:pressed {
+    -fx-background-color: #7f1d1d;
+}
+
+/* ======================================
+   ORDER DETAIL MANAGEMENT
+   RED & BLACK THEME
+   ====================================== */
+
+.order-detail-management {
+    -fx-background-color: #f5f5f5;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Order Information Panel */
+
+.order-detail-management .order-info-panel {
+    -fx-background-color: linear-gradient(
+            to right, #09090b, #27272a
+    );
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(
+            gaussian, #00000030, 8, 0, 0, 3
+    );
+}
+
+/* Information Labels */
+
+.order-detail-management .info-label {
+    -fx-text-fill: #d4d4d8;
+    -fx-font-size: 13px;
+}
+
+.order-detail-management .info-value {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Read-only TextFields */
+
+.order-detail-management .readonly-field {
+    -fx-background-color: #e4e4e7;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #a1a1aa;
+    -fx-text-fill: #52525b;
+    -fx-font-weight: bold;
+}
+
+.order-detail-management .readonly-field:focused {
+    -fx-border-color: #a1a1aa;
+    -fx-border-width: 1;
+}
+
+/* Item Code ComboBox */
+
+.order-detail-management .jfx-combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #d4d4d8;
+    -fx-border-width: 1;
+    -fx-font-size: 14px;
+    -fx-padding: 4 10;
+
+    -jfx-focus-color: #dc2626;
+    -jfx-unfocus-color: transparent;
+}
+
+.order-detail-management .jfx-combo-box:focused {
+    -fx-border-color: #dc2626;
+    -fx-border-width: 1.5;
+}
+
+.order-detail-management .combo-box .arrow {
+    -fx-background-color: #991b1b;
+}
+
+/* ComboBox Dropdown */
+
+.order-detail-management .combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: #d4d4d8;
+}
+
+.order-detail-management .combo-box-popup .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #27272a;
+    -fx-padding: 8 10;
+}
+
+.order-detail-management .combo-box-popup .list-cell:hover {
+    -fx-background-color: #fee2e2;
+}
+
+.order-detail-management .combo-box-popup .list-cell:selected {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+}
+
+/* Item Total Field */
+
+.order-detail-management .item-total-field {
+    -fx-background-color: #fee2e2;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: #dc2626;
+    -fx-text-fill: #991b1b;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-right;
+}
+
+/* Order Summary Panel */
+
+.order-detail-management .order-summary-panel {
+    -fx-background-color: linear-gradient(
+            to right, #09090b, #18181b, #450a0a
+    );
+    -fx-background-radius: 8;
+}
+
+/* Subtotal */
+
+.order-detail-management .summary-value {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Total Discount */
+
+.order-detail-management .discount-value {
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* Grand Total */
+
+.order-detail-management .grand-total-value {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+/* Confirm Order Button */
+
+.order-detail-management .btn-confirm-order {
+    -fx-background-color: linear-gradient(
+            to right, #991b1b, #dc2626
+    );
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+
+    -fx-effect: dropshadow(
+            gaussian, #dc262640, 10, 0, 0, 3
+    );
+}
+
+.order-detail-management .btn-confirm-order:hover {
+    -fx-background-color: #ef4444;
+}
+
+.order-detail-management .btn-confirm-order:pressed {
+    -fx-background-color: #7f1d1d;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
