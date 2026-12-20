@@ -9,176 +9,99 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="740.0" prefWidth="1160.0"
-            styleClass="customer-management"
-            stylesheets="@../css/style.css"
-            xmlns="http://javafx.com/javafx/19"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="edu.icet.ecom.controller.CustomerManagementController">
+<AnchorPane prefHeight="740.0" prefWidth="1160.0" styleClass="customer-management" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.customerController.CustomerManagementFormController">
 
    <children>
 
       <!-- Headline -->
-      <Label alignment="CENTER"
-             layoutX="20.0" layoutY="15.0"
-             prefHeight="60.0" prefWidth="1120.0"
-             styleClass="page-title"
-             text="Customer Management" />
+      <Label alignment="CENTER" layoutX="20.0" layoutY="15.0" prefHeight="60.0" prefWidth="1120.0" styleClass="page-title" text="Customer Management" />
 
       <!-- Row 01 -->
 
       <!-- Customer ID -->
-      <Label layoutX="40.0" layoutY="100.0"
-             styleClass="field-label"
-             text="Customer ID" />
+      <Label layoutX="40.0" layoutY="100.0" styleClass="field-label" text="Customer ID" />
 
-      <JFXTextField layoutX="40.0" layoutY="125.0"
-                    prefHeight="40.0" prefWidth="340.0"
-                    editable="false"
-                    styleClass="readonly-field"
-                    promptText="Auto-generated ID" />
+      <JFXTextField fx:id="txtCusId" editable="false" layoutX="40.0" layoutY="125.0" prefHeight="40.0" prefWidth="340.0" promptText="Auto-generated ID" styleClass="readonly-field" />
 
       <!-- Customer Title -->
-      <Label layoutX="410.0" layoutY="100.0"
-             styleClass="field-label"
-             text="Customer Title" />
+      <Label layoutX="410.0" layoutY="100.0" styleClass="field-label" text="Customer Title" />
 
-      <JFXComboBox layoutX="410.0" layoutY="125.0"
-                   prefHeight="40.0" prefWidth="340.0"
-                   promptText="Select title" />
+      <JFXComboBox fx:id="cmbTitle" layoutX="410.0" layoutY="125.0" prefHeight="40.0" prefWidth="340.0" promptText="Select title" />
 
       <!-- Customer Name -->
-      <Label layoutX="780.0" layoutY="100.0"
-             styleClass="field-label"
-             text="Customer Name" />
+      <Label layoutX="780.0" layoutY="100.0" styleClass="field-label" text="Customer Name" />
 
-      <JFXTextField layoutX="780.0" layoutY="125.0"
-                    prefHeight="40.0" prefWidth="340.0"
-                    promptText="Enter customer name" />
+      <JFXTextField fx:id="txtName" layoutX="780.0" layoutY="125.0" prefHeight="40.0" prefWidth="340.0" promptText="Enter customer name" />
 
       <!-- Row 02 -->
 
       <!-- Date of Birth -->
-      <Label layoutX="40.0" layoutY="190.0"
-             styleClass="field-label"
-             text="Date of Birth" />
+      <Label layoutX="40.0" layoutY="190.0" styleClass="field-label" text="Date of Birth" />
 
-      <DatePicker layoutX="40.0" layoutY="215.0"
-                  prefHeight="40.0" prefWidth="340.0"
-                  promptText="Select date of birth" />
+      <DatePicker fx:id="dpDob" layoutX="40.0" layoutY="215.0" prefHeight="40.0" prefWidth="340.0" promptText="Select date of birth" />
 
       <!-- Salary -->
-      <Label layoutX="410.0" layoutY="190.0"
-             styleClass="field-label"
-             text="Salary (Rs.)" />
+      <Label layoutX="410.0" layoutY="190.0" styleClass="field-label" text="Salary (Rs.)" />
 
-      <JFXTextField layoutX="410.0" layoutY="215.0"
-                    prefHeight="40.0" prefWidth="340.0"
-                    promptText="Enter salary" />
+      <JFXTextField fx:id="txtSalary" layoutX="410.0" layoutY="215.0" prefHeight="40.0" prefWidth="340.0" promptText="Enter salary" />
 
       <!-- Address -->
-      <Label layoutX="780.0" layoutY="190.0"
-             styleClass="field-label"
-             text="Address" />
+      <Label layoutX="780.0" layoutY="190.0" styleClass="field-label" text="Address" />
 
-      <JFXTextField layoutX="780.0" layoutY="215.0"
-                    prefHeight="40.0" prefWidth="340.0"
-                    promptText="Enter address" />
+      <JFXTextField fx:id="txtAddress" layoutX="780.0" layoutY="215.0" prefHeight="40.0" prefWidth="340.0" promptText="Enter address" />
 
       <!-- Row 03 -->
 
       <!-- City -->
-      <Label layoutX="40.0" layoutY="280.0"
-             styleClass="field-label"
-             text="City" />
+      <Label layoutX="40.0" layoutY="280.0" styleClass="field-label" text="City" />
 
-      <JFXTextField layoutX="40.0" layoutY="305.0"
-                    prefHeight="40.0" prefWidth="340.0"
-                    promptText="Enter city" />
+      <JFXTextField fx:id="txtCity" layoutX="40.0" layoutY="305.0" prefHeight="40.0" prefWidth="340.0" promptText="Enter city" />
 
       <!-- Province -->
-      <Label layoutX="410.0" layoutY="280.0"
-             styleClass="field-label"
-             text="Province" />
+      <Label layoutX="410.0" layoutY="280.0" styleClass="field-label" text="Province" />
 
-      <JFXComboBox layoutX="410.0" layoutY="305.0"
-                   prefHeight="40.0" prefWidth="340.0"
-                   promptText="Select province" />
+      <JFXComboBox fx:id="cmbProvince" layoutX="410.0" layoutY="305.0" onAction="#cmbProvinceOnAction" prefHeight="40.0" prefWidth="340.0" promptText="Select province" />
 
       <!-- Postal Code -->
-      <Label layoutX="780.0" layoutY="280.0"
-             styleClass="field-label"
-             text="Postal Code" />
+      <Label layoutX="780.0" layoutY="280.0" styleClass="field-label" text="Postal Code" />
 
-      <JFXTextField layoutX="780.0" layoutY="305.0"
-                    prefHeight="40.0" prefWidth="340.0"
-                    promptText="Enter postal code" />
+      <JFXTextField fx:id="txtPostal" layoutX="780.0" layoutY="305.0" prefHeight="40.0" prefWidth="340.0" promptText="Enter postal code" />
 
       <!-- CRUD Buttons -->
 
-      <Button layoutX="40.0" layoutY="380.0"
-              prefHeight="42.0" prefWidth="192.0"
-              mnemonicParsing="false"
-              styleClass="btn-add"
-              text="Add Customer" />
+      <Button fx:id="btnAdd" layoutX="40.0" layoutY="380.0" mnemonicParsing="false" onAction="#btnAddOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-add" text="Add Customer" />
 
-      <Button layoutX="262.0" layoutY="380.0"
-              prefHeight="42.0" prefWidth="192.0"
-              mnemonicParsing="false"
-              styleClass="btn-update"
-              text="Update Customer" />
+      <Button fx:id="btnUpdate" layoutX="262.0" layoutY="380.0" mnemonicParsing="false" onAction="#btnUpdateOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-update" text="Update Customer" />
 
-      <Button layoutX="484.0" layoutY="380.0"
-              prefHeight="42.0" prefWidth="192.0"
-              mnemonicParsing="false"
-              styleClass="btn-delete"
-              text="Delete Customer" />
+      <Button fx:id="btnDelete" layoutX="484.0" layoutY="380.0" mnemonicParsing="false" onAction="#btnDeleteOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-delete" text="Delete Customer" />
 
-      <Button layoutX="706.0" layoutY="380.0"
-              prefHeight="42.0" prefWidth="192.0"
-              mnemonicParsing="false"
-              styleClass="btn-view"
-              text="View Customers" />
+      <Button fx:id="btnView" layoutX="706.0" layoutY="380.0" mnemonicParsing="false" onAction="#btnViewOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-view" text="View Customers" />
 
-      <Button layoutX="928.0" layoutY="380.0"
-              prefHeight="42.0" prefWidth="192.0"
-              mnemonicParsing="false"
-              styleClass="btn-clear"
-              text="Clear" />
+      <Button fx:id="btnClear" layoutX="928.0" layoutY="380.0" mnemonicParsing="false" onAction="#btnClearOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-clear" text="Clear" />
 
       <!-- Customer Table -->
 
-      <TableView layoutX="20.0" layoutY="450.0"
-                 prefHeight="220.0" prefWidth="1120.0">
+      <TableView fx:id="tblCustomerDetails" layoutX="20.0" layoutY="450.0" onSort="#tblCustomerDetailsOnAction" prefHeight="220.0" prefWidth="1120.0">
 
          <columns>
 
-            <TableColumn prefWidth="105.0"
-                         text="Customer ID" />
+            <TableColumn fx:id="colCusId" prefWidth="105.0" text="Customer ID" />
 
-            <TableColumn prefWidth="65.0"
-                         text="Title" />
+            <TableColumn fx:id="colTitle" prefWidth="65.0" text="Title" />
 
-            <TableColumn prefWidth="165.0"
-                         text="Name" />
+            <TableColumn fx:id="colName" prefWidth="165.0" text="Name" />
 
-            <TableColumn prefWidth="115.0"
-                         text="Date of Birth" />
+            <TableColumn fx:id="colDOB" prefWidth="115.0" text="Date of Birth" />
 
-            <TableColumn prefWidth="115.0"
-                         text="Salary" />
+            <TableColumn fx:id="colSalary" prefWidth="115.0" text="Salary" />
 
-            <TableColumn prefWidth="180.0"
-                         text="Address" />
+            <TableColumn fx:id="colAddress" prefWidth="180.0" text="Address" />
 
-            <TableColumn prefWidth="120.0"
-                         text="City" />
+            <TableColumn fx:id="colCity" prefWidth="120.0" text="City" />
 
-            <TableColumn prefWidth="140.0"
-                         text="Province" />
+            <TableColumn fx:id="colProvince" prefWidth="140.0" text="Province" />
 
-            <TableColumn prefWidth="105.0"
-                         text="Postal Code" />
+            <TableColumn fx:id="colPostal" prefWidth="105.0" text="Postal Code" />
 
          </columns>
 
@@ -186,11 +109,7 @@
 
       <!-- Back Button -->
 
-      <Button layoutX="20.0" layoutY="685.0"
-              prefHeight="38.0" prefWidth="190.0"
-              mnemonicParsing="false"
-              styleClass="btn-back"
-              text="Back to Dashboard" />
+      <Button fx:id="btnBack" layoutX="20.0" layoutY="685.0" mnemonicParsing="false" onAction="#btnBackOnAction" prefHeight="38.0" prefWidth="190.0" styleClass="btn-back" text="Back to Dashboard" />
 
    </children>
 

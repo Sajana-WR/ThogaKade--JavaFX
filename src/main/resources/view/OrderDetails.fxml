@@ -8,54 +8,31 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="850.0" prefWidth="1160.0"
-            styleClass="order-detail-management"
-            stylesheets="@../css/style.css"
-            xmlns="http://javafx.com/javafx/19"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="edu.icet.ecom.controller.OrderDetailsController">
+<AnchorPane prefHeight="850.0" prefWidth="1160.0" styleClass="order-detail-management" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.OrderDetailsController">
 
     <children>
 
         <!-- Headline -->
 
-        <Label alignment="CENTER"
-               layoutX="20.0" layoutY="15.0"
-               prefHeight="60.0" prefWidth="1120.0"
-               styleClass="page-title"
-               text="Order Detail Management" />
+        <Label alignment="CENTER" layoutX="20.0" layoutY="15.0" prefHeight="60.0" prefWidth="1120.0" styleClass="page-title" text="Order Detail Management" />
 
         <!-- Order Information Panel -->
 
-        <AnchorPane layoutX="20.0" layoutY="90.0"
-                    prefHeight="80.0" prefWidth="1120.0"
-                    styleClass="order-info-panel">
+        <AnchorPane layoutX="20.0" layoutY="90.0" prefHeight="80.0" prefWidth="1120.0" styleClass="order-info-panel">
 
             <children>
 
-                <Label layoutX="20.0" layoutY="12.0"
-                       styleClass="info-label"
-                       text="Order ID" />
+                <Label layoutX="20.0" layoutY="12.0" styleClass="info-label" text="Order ID" />
 
-                <Label layoutX="20.0" layoutY="37.0"
-                       styleClass="info-value"
-                       text="-" />
+                <Label fx:id="lblOrderId" layoutX="20.0" layoutY="37.0" styleClass="info-value" text="-" />
 
-                <Label layoutX="390.0" layoutY="12.0"
-                       styleClass="info-label"
-                       text="Customer Name" />
+                <Label layoutX="390.0" layoutY="12.0" styleClass="info-label" text="Customer Name" />
 
-                <Label layoutX="390.0" layoutY="37.0"
-                       styleClass="info-value"
-                       text="-" />
+                <Label fx:id="lblCustomerName" layoutX="390.0" layoutY="37.0" styleClass="info-value" text="-" />
 
-                <Label layoutX="760.0" layoutY="12.0"
-                       styleClass="info-label"
-                       text="Order Date" />
+                <Label layoutX="760.0" layoutY="12.0" styleClass="info-label" text="Order Date" />
 
-                <Label layoutX="760.0" layoutY="37.0"
-                       styleClass="info-value"
-                       text="-" />
+                <Label fx:id="lblOrderDate" layoutX="760.0" layoutY="37.0" styleClass="info-value" text="-" />
 
             </children>
 
@@ -65,149 +42,83 @@
 
         <!-- Item Code -->
 
-        <Label layoutX="40.0" layoutY="190.0"
-               styleClass="field-label"
-               text="Item Code" />
+        <Label layoutX="40.0" layoutY="190.0" styleClass="field-label" text="Item Code" />
 
-        <JFXComboBox layoutX="40.0" layoutY="215.0"
-                     prefHeight="40.0" prefWidth="340.0"
-                     promptText="Select item code" />
+        <JFXComboBox fx:id="cmbItemCode" layoutX="40.0" layoutY="215.0" onAction="#cmbItemCodeOnAction" prefHeight="40.0" prefWidth="340.0" promptText="Select item code" />
 
         <!-- Description -->
 
-        <Label layoutX="410.0" layoutY="190.0"
-               styleClass="field-label"
-               text="Description" />
+        <Label layoutX="410.0" layoutY="190.0" styleClass="field-label" text="Description" />
 
-        <JFXTextField layoutX="410.0" layoutY="215.0"
-                      prefHeight="40.0" prefWidth="340.0"
-                      editable="false"
-                      styleClass="readonly-field"
-                      promptText="Item description" />
+        <JFXTextField fx:id="txtDescription" editable="false" layoutX="410.0" layoutY="215.0" onAction="#txtDescriptionOnAction" prefHeight="40.0" prefWidth="340.0" promptText="Item description" styleClass="readonly-field" />
 
         <!-- Pack Size -->
 
-        <Label layoutX="780.0" layoutY="190.0"
-               styleClass="field-label"
-               text="Pack Size" />
+        <Label layoutX="780.0" layoutY="190.0" styleClass="field-label" text="Pack Size" />
 
-        <JFXTextField layoutX="780.0" layoutY="215.0"
-                      prefHeight="40.0" prefWidth="340.0"
-                      editable="false"
-                      styleClass="readonly-field"
-                      promptText="Pack size" />
+        <JFXTextField fx:id="txtPackSize" editable="false" layoutX="780.0" layoutY="215.0" onAction="#txtPackSizeOnAction" prefHeight="40.0" prefWidth="340.0" promptText="Pack size" styleClass="readonly-field" />
 
         <!-- Row 02 -->
 
         <!-- Unit Price -->
 
-        <Label layoutX="40.0" layoutY="275.0"
-               styleClass="field-label"
-               text="Unit Price (Rs.)" />
+        <Label layoutX="40.0" layoutY="275.0" styleClass="field-label" text="Unit Price (Rs.)" />
 
-        <JFXTextField layoutX="40.0" layoutY="300.0"
-                      prefHeight="40.0" prefWidth="340.0"
-                      editable="false"
-                      styleClass="readonly-field"
-                      promptText="Unit price" />
+        <JFXTextField fx:id="txtUnitPrice" editable="false" layoutX="40.0" layoutY="300.0" onAction="#txtUnitPriceOnAction" prefHeight="40.0" prefWidth="340.0" promptText="Unit price" styleClass="readonly-field" />
 
         <!-- Available Quantity -->
 
-        <Label layoutX="410.0" layoutY="275.0"
-               styleClass="field-label"
-               text="Available Quantity" />
+        <Label layoutX="410.0" layoutY="275.0" styleClass="field-label" text="Available Quantity" />
 
-        <JFXTextField layoutX="410.0" layoutY="300.0"
-                      prefHeight="40.0" prefWidth="340.0"
-                      editable="false"
-                      styleClass="readonly-field"
-                      promptText="Available stock" />
+        <JFXTextField fx:id="txtAvailableQty" editable="false" layoutX="410.0" layoutY="300.0" onAction="#txtAvailableQtyOnAction" prefHeight="40.0" prefWidth="340.0" promptText="Available stock" styleClass="readonly-field" />
 
         <!-- Order Quantity -->
 
-        <Label layoutX="780.0" layoutY="275.0"
-               styleClass="field-label"
-               text="Order Quantity" />
+        <Label layoutX="780.0" layoutY="275.0" styleClass="field-label" text="Order Quantity" />
 
-        <JFXTextField layoutX="780.0" layoutY="300.0"
-                      prefHeight="40.0" prefWidth="340.0"
-                      promptText="Enter order quantity" />
+        <JFXTextField fx:id="txtOrderQty" layoutX="780.0" layoutY="300.0" prefHeight="40.0" prefWidth="340.0" promptText="Enter order quantity" />
 
         <!-- Row 03 -->
 
         <!-- Discount -->
 
-        <Label layoutX="40.0" layoutY="360.0"
-               styleClass="field-label"
-               text="Discount (%)" />
+        <Label layoutX="40.0" layoutY="360.0" styleClass="field-label" text="Discount (%)" />
 
-        <JFXTextField layoutX="40.0" layoutY="385.0"
-                      prefHeight="40.0" prefWidth="340.0"
-                      promptText="Enter discount"
-                      text="0" />
+        <JFXTextField fx:id="txtDiscount" layoutX="40.0" layoutY="385.0" prefHeight="40.0" prefWidth="340.0" promptText="Enter discount" text="0" />
 
         <!-- Item Total -->
 
-        <Label layoutX="410.0" layoutY="360.0"
-               styleClass="field-label"
-               text="Item Total (Rs.)" />
+        <Label layoutX="410.0" layoutY="360.0" styleClass="field-label" text="Item Total (Rs.)" />
 
-        <JFXTextField layoutX="410.0" layoutY="385.0"
-                      prefHeight="40.0" prefWidth="710.0"
-                      editable="false"
-                      styleClass="item-total-field"
-                      promptText="0.00" />
+        <JFXTextField fx:id="txtItemTotal" editable="false" layoutX="410.0" layoutY="385.0" prefHeight="40.0" prefWidth="710.0" promptText="0.00" styleClass="item-total-field" />
 
         <!-- Item Buttons -->
 
-        <Button layoutX="40.0" layoutY="450.0"
-                prefHeight="42.0" prefWidth="250.0"
-                mnemonicParsing="false"
-                styleClass="btn-add"
-                text="Add Item" />
+        <Button fx:id="btnAddItem" layoutX="40.0" layoutY="450.0" mnemonicParsing="false" onAction="#btnAddItemOnAction" prefHeight="42.0" prefWidth="250.0" styleClass="btn-add" text="Add Item" />
 
-        <Button layoutX="316.0" layoutY="450.0"
-                prefHeight="42.0" prefWidth="250.0"
-                mnemonicParsing="false"
-                styleClass="btn-update"
-                text="Update Item" />
+        <Button fx:id="btnUpdate" layoutX="316.0" layoutY="450.0" mnemonicParsing="false" onAction="#btnUpdateOnAction" prefHeight="42.0" prefWidth="250.0" styleClass="btn-update" text="Update Item" />
 
-        <Button layoutX="592.0" layoutY="450.0"
-                prefHeight="42.0" prefWidth="250.0"
-                mnemonicParsing="false"
-                styleClass="btn-delete"
-                text="Remove Item" />
+        <Button fx:id="btnRemove" layoutX="592.0" layoutY="450.0" mnemonicParsing="false" onAction="#btnRemoveOnAction" prefHeight="42.0" prefWidth="250.0" styleClass="btn-delete" text="Remove Item" />
 
-        <Button layoutX="868.0" layoutY="450.0"
-                prefHeight="42.0" prefWidth="252.0"
-                mnemonicParsing="false"
-                styleClass="btn-clear"
-                text="Clear" />
+        <Button fx:id="btnClear" layoutX="868.0" layoutY="450.0" mnemonicParsing="false" onAction="#btnClearOnAction" prefHeight="42.0" prefWidth="252.0" styleClass="btn-clear" text="Clear" />
 
         <!-- Order Items Table -->
 
-        <TableView layoutX="20.0" layoutY="515.0"
-                   prefHeight="190.0" prefWidth="1120.0">
+        <TableView fx:id="tblOrderItemDetails" layoutX="20.0" layoutY="515.0" prefHeight="190.0" prefWidth="1120.0">
 
             <columns>
 
-                <TableColumn prefWidth="140.0"
-                             text="Item Code" />
+                <TableColumn fx:id="colItemCode" prefWidth="140.0" text="Item Code" />
 
-                <TableColumn prefWidth="270.0"
-                             text="Description" />
+                <TableColumn fx:id="colDescription" prefWidth="270.0" text="Description" />
 
-                <TableColumn prefWidth="180.0"
-                             text="Unit Price (Rs.)" />
+                <TableColumn fx:id="colUnitPrice" prefWidth="180.0" text="Unit Price (Rs.)" />
 
-                <TableColumn prefWidth="130.0"
-                             text="Quantity" />
+                <TableColumn fx:id="colQty" prefWidth="130.0" text="Quantity" />
 
-                <TableColumn prefWidth="150.0"
-                             text="Discount (%)" />
+                <TableColumn fx:id="colDiscount" prefWidth="150.0" text="Discount (%)" />
 
-                <TableColumn prefWidth="230.0"
-                             text="Total (Rs.)" />
+                <TableColumn fx:id="colTotal" prefWidth="230.0" text="Total (Rs.)" />
 
             </columns>
 
@@ -215,35 +126,21 @@
 
         <!-- Order Summary Panel -->
 
-        <AnchorPane layoutX="20.0" layoutY="720.0"
-                    prefHeight="65.0" prefWidth="1120.0"
-                    styleClass="order-summary-panel">
+        <AnchorPane layoutX="20.0" layoutY="720.0" prefHeight="65.0" prefWidth="1120.0" styleClass="order-summary-panel">
 
             <children>
 
-                <Label layoutX="20.0" layoutY="8.0"
-                       styleClass="info-label"
-                       text="Subtotal (Rs.)" />
+                <Label layoutX="20.0" layoutY="8.0" styleClass="info-label" text="Subtotal (Rs.)" />
 
-                <Label layoutX="20.0" layoutY="28.0"
-                       styleClass="summary-value"
-                       text="0.00" />
+                <Label fx:id="lblSubtotal" layoutX="20.0" layoutY="28.0" styleClass="summary-value" text="0.00" />
 
-                <Label layoutX="390.0" layoutY="8.0"
-                       styleClass="info-label"
-                       text="Total Discount (Rs.)" />
+                <Label layoutX="390.0" layoutY="8.0" styleClass="info-label" text="Total Discount (Rs.)" />
 
-                <Label layoutX="390.0" layoutY="28.0"
-                       styleClass="discount-value"
-                       text="0.00" />
+                <Label fx:id="lblDiscount" layoutX="390.0" layoutY="28.0" styleClass="discount-value" text="0.00" />
 
-                <Label layoutX="760.0" layoutY="8.0"
-                       styleClass="info-label"
-                       text="Grand Total (Rs.)" />
+                <Label layoutX="760.0" layoutY="8.0" styleClass="info-label" text="Grand Total (Rs.)" />
 
-                <Label layoutX="760.0" layoutY="25.0"
-                       styleClass="grand-total-value"
-                       text="0.00" />
+                <Label fx:id="lblGrandTotal" layoutX="760.0" layoutY="25.0" styleClass="grand-total-value" text="0.00" />
 
             </children>
 
@@ -251,19 +148,11 @@
 
         <!-- Back Button -->
 
-        <Button layoutX="20.0" layoutY="800.0"
-                prefHeight="38.0" prefWidth="190.0"
-                mnemonicParsing="false"
-                styleClass="btn-back"
-                text="Back to Orders" />
+        <Button fx:id="btnBack" layoutX="20.0" layoutY="800.0" mnemonicParsing="false" onAction="#btnBackOnAction" prefHeight="38.0" prefWidth="190.0" styleClass="btn-back" text="Back to Orders" />
 
         <!-- Confirm Order Button -->
 
-        <Button layoutX="880.0" layoutY="800.0"
-                prefHeight="38.0" prefWidth="260.0"
-                mnemonicParsing="false"
-                styleClass="btn-confirm-order"
-                text="Confirm Order" />
+        <Button fx:id="btnConfirm" layoutX="880.0" layoutY="800.0" mnemonicParsing="false" onAction="#btnConfirmOnAction" prefHeight="38.0" prefWidth="260.0" styleClass="btn-confirm-order" text="Confirm Order" />
 
     </children>
 

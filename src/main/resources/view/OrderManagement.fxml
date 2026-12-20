@@ -9,121 +9,67 @@
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="740.0" prefWidth="1160.0"
-            styleClass="order-management"
-            stylesheets="@../css/style.css"
-            xmlns="http://javafx.com/javafx/19"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="edu.icet.ecom.controller.OrderManagementController">
+<AnchorPane prefHeight="740.0" prefWidth="1160.0" styleClass="order-management" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.icet.ecom.controller.OrderManagementController">
 
     <children>
 
         <!-- Headline -->
 
-        <Label alignment="CENTER"
-               layoutX="20.0" layoutY="15.0"
-               prefHeight="60.0" prefWidth="1120.0"
-               styleClass="page-title"
-               text="Order Management" />
+        <Label alignment="CENTER" layoutX="20.0" layoutY="15.0" prefHeight="60.0" prefWidth="1120.0" styleClass="page-title" text="Order Management" />
 
         <!-- Row 01 -->
 
         <!-- Order ID -->
 
-        <Label layoutX="40.0" layoutY="100.0"
-               styleClass="field-label"
-               text="Order ID" />
+        <Label layoutX="40.0" layoutY="100.0" styleClass="field-label" text="Order ID" />
 
-        <JFXTextField layoutX="40.0" layoutY="125.0"
-                      prefHeight="40.0" prefWidth="520.0"
-                      editable="false"
-                      styleClass="readonly-field"
-                      promptText="Auto-generated order ID" />
+        <JFXTextField fx:id="txtOrderId" editable="false" layoutX="40.0" layoutY="125.0" onAction="#txtOrderIdOnAction" prefHeight="40.0" prefWidth="520.0" promptText="Auto-generated order ID" styleClass="readonly-field" />
 
         <!-- Order Date -->
 
-        <Label layoutX="600.0" layoutY="100.0"
-               styleClass="field-label"
-               text="Order Date" />
+        <Label layoutX="600.0" layoutY="100.0" styleClass="field-label" text="Order Date" />
 
-        <DatePicker layoutX="600.0" layoutY="125.0"
-                    prefHeight="40.0" prefWidth="520.0"
-                    promptText="Select order date" />
+        <DatePicker fx:id="dpOrderDate" layoutX="600.0" layoutY="125.0" prefHeight="40.0" prefWidth="520.0" promptText="Select order date" />
 
         <!-- Row 02 -->
 
         <!-- Customer ID -->
 
-        <Label layoutX="40.0" layoutY="190.0"
-               styleClass="field-label"
-               text="Customer ID" />
+        <Label layoutX="40.0" layoutY="190.0" styleClass="field-label" text="Customer ID" />
 
-        <JFXComboBox layoutX="40.0" layoutY="215.0"
-                     prefHeight="40.0" prefWidth="520.0"
-                     promptText="Select customer ID" />
+        <JFXComboBox fx:id="cmbCusId" layoutX="40.0" layoutY="215.0" prefHeight="40.0" prefWidth="520.0" promptText="Select customer ID" />
 
         <!-- Customer Name -->
 
-        <Label layoutX="600.0" layoutY="190.0"
-               styleClass="field-label"
-               text="Customer Name" />
+        <Label layoutX="600.0" layoutY="190.0" styleClass="field-label" text="Customer Name" />
 
-        <JFXTextField layoutX="600.0" layoutY="215.0"
-                      prefHeight="40.0" prefWidth="520.0"
-                      editable="false"
-                      styleClass="readonly-field"
-                      promptText="Customer name" />
+        <JFXTextField fx:id="txtCusName" editable="false" layoutX="600.0" layoutY="215.0" prefHeight="40.0" prefWidth="520.0" promptText="Customer name" styleClass="readonly-field" />
 
         <!-- CRUD Buttons -->
 
-        <Button layoutX="40.0" layoutY="290.0"
-                prefHeight="42.0" prefWidth="192.0"
-                mnemonicParsing="false"
-                styleClass="btn-add"
-                text="New Order" />
+        <Button fx:id="btnNewOrder" layoutX="40.0" layoutY="290.0" mnemonicParsing="false" onAction="#btnNewOrderOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-add" text="New Order" />
 
-        <Button layoutX="262.0" layoutY="290.0"
-                prefHeight="42.0" prefWidth="192.0"
-                mnemonicParsing="false"
-                styleClass="btn-update"
-                text="Update Order" />
+        <Button fx:id="btnUpdate" layoutX="262.0" layoutY="290.0" mnemonicParsing="false" onAction="#btnUpdateOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-update" text="Update Order" />
 
-        <Button layoutX="484.0" layoutY="290.0"
-                prefHeight="42.0" prefWidth="192.0"
-                mnemonicParsing="false"
-                styleClass="btn-delete"
-                text="Delete Order" />
+        <Button fx:id="btnDelete" layoutX="484.0" layoutY="290.0" mnemonicParsing="false" onAction="#btnDeleteOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-delete" text="Delete Order" />
 
-        <Button layoutX="706.0" layoutY="290.0"
-                prefHeight="42.0" prefWidth="192.0"
-                mnemonicParsing="false"
-                styleClass="btn-view"
-                text="View Orders" />
+        <Button fx:id="btnView" layoutX="706.0" layoutY="290.0" mnemonicParsing="false" onAction="#btnViewOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-view" text="View Orders" />
 
-        <Button layoutX="928.0" layoutY="290.0"
-                prefHeight="42.0" prefWidth="192.0"
-                mnemonicParsing="false"
-                styleClass="btn-clear"
-                text="Clear" />
+        <Button fx:id="btnClear" layoutX="928.0" layoutY="290.0" mnemonicParsing="false" onAction="#btnClearOnAction" prefHeight="42.0" prefWidth="192.0" styleClass="btn-clear" text="Clear" />
 
         <!-- Order Table -->
 
-        <TableView layoutX="20.0" layoutY="360.0"
-                   prefHeight="310.0" prefWidth="1120.0">
+        <TableView fx:id="tblOrderDeails" layoutX="20.0" layoutY="360.0" prefHeight="310.0" prefWidth="1120.0">
 
             <columns>
 
-                <TableColumn prefWidth="220.0"
-                             text="Order ID" />
+                <TableColumn fx:id="colOrderId" prefWidth="220.0" text="Order ID" />
 
-                <TableColumn prefWidth="250.0"
-                             text="Order Date" />
+                <TableColumn fx:id="colOrderDate" prefWidth="250.0" text="Order Date" />
 
-                <TableColumn prefWidth="220.0"
-                             text="Customer ID" />
+                <TableColumn fx:id="colCusId" prefWidth="220.0" text="Customer ID" />
 
-                <TableColumn prefWidth="410.0"
-                             text="Customer Name" />
+                <TableColumn fx:id="colCusName" prefWidth="410.0" text="Customer Name" />
 
             </columns>
 
@@ -131,19 +77,11 @@
 
         <!-- Back Button -->
 
-        <Button layoutX="20.0" layoutY="685.0"
-                prefHeight="38.0" prefWidth="190.0"
-                mnemonicParsing="false"
-                styleClass="btn-back"
-                text="Back to Dashboard" />
+        <Button fx:id="btnBack" layoutX="20.0" layoutY="685.0" mnemonicParsing="false" onAction="#btnBackOnAction" prefHeight="38.0" prefWidth="190.0" styleClass="btn-back" text="Back to Dashboard" />
 
         <!-- Manage Order Details Button -->
 
-        <Button layoutX="880.0" layoutY="685.0"
-                prefHeight="38.0" prefWidth="260.0"
-                mnemonicParsing="false"
-                styleClass="btn-order-details"
-                text="Manage Order Details" />
+        <Button fx:id="btnManageOrderDetails" layoutX="880.0" layoutY="685.0" mnemonicParsing="false" onAction="#btnManageOrderDetailsOnAction" prefHeight="38.0" prefWidth="260.0" styleClass="btn-order-details" text="Manage Order Details" />
 
     </children>
 
