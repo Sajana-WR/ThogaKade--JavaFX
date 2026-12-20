@@ -11,6 +11,33 @@ public class CustomerController implements CustomerService{
     ObservableList<Customer> customerList = FXCollections.observableArrayList();
 
     @Override
+    public void updateCustomer(Customer customer) {
+        try {
+            Connection connection = DBConnection.getInstance().getConnection();
+            PreparedStatement statement = connection.prepareStatement("UPDATE Customer set CustTitle=?,CustName=?,DOB=?,salary=?,CustAddress=?,City=?,Province=?,PostalCode=? where CustID=?");
+            statement.setObject(1, customer.getTitle());
+            statement.setObject(2, customer.getName());
+            statement.setObject(3, customer.getDob());
+            statement.setObject(4, customer.getSalary());
+            statement.setObject(5, customer.getAddress());
+            statement.setObject(6, customer.getCity());
+            statement.setObject(7, customer.getProvince());
+            statement.setObject(8, customer.getPostalCode());
+            statement.setObject(9, customer.getId());
+
+            int rst = statement.executeUpdate();
+
+            if (rst > 0) {
+                loadCustomerDetails();
+            }
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
     public void addCustomer(Customer customer) {
         try {
             Connection conn= DBConnection.getInstance().getConnection();
@@ -77,6 +104,21 @@ public class CustomerController implements CustomerService{
                 ));
             }
             return customerList;
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public void deleteCustomer(String custId) {
+        try {
+            PreparedStatement statement = DBConnection.getInstance().getConnection().prepareStatement("delete from customer where custID=?");
+            statement.setObject(1, custId);
+            int rst = statement.executeUpdate();
+            if (rst > 0) {
+                loadCustomerDetails();
+
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

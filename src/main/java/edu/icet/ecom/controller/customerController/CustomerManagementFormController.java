@@ -3,6 +3,7 @@ package edu.icet.ecom.controller.customerController;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
 import edu.icet.ecom.model.Customer;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -13,6 +14,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
 import java.net.URL;
 import java.sql.*;
@@ -137,22 +139,59 @@ public class CustomerManagementFormController implements Initializable {
 
     @FXML
     void btnBackOnAction(ActionEvent event) {
-
+        Stage stage = (Stage) btnBack.getScene().getWindow();
+        stage.close();
     }
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
+        cmbTitle.getSelectionModel().clearSelection();
+        txtName.clear();
+        dpDob.setValue(null);
+        txtSalary.clear();
+        txtAddress.clear();
+        txtCity.clear();
+        cmbProvince.getSelectionModel().clearSelection();
+        txtPostal.clear();
+
+        generateId();
 
     }
 
     @FXML
     void btnDeleteOnAction(ActionEvent event) {
+        String CustId=txtCusId.getText();
+        customerService.deleteCustomer(CustId);
+        generateId();
+        cmbTitle.getSelectionModel().clearSelection();
+        txtName.clear();
+        dpDob.setValue(null);
+        txtSalary.clear();
+        txtAddress.clear();
+        txtCity.clear();
+        cmbProvince.getSelectionModel().clearSelection();
+        txtPostal.clear();
 
     }
 
     @FXML
     void btnUpdateOnAction(ActionEvent event) {
         String CusId = txtCusId.getText();
+        String title=cmbTitle.getSelectionModel().getSelectedItem().toString();
+        String name=txtName.getText();
+        Date dob= Date.valueOf(dpDob.getValue());
+        double salary=Double.parseDouble(txtSalary.getText());
+        String address=txtAddress.getText();
+        String city=txtCity.getText();
+        String province=cmbProvince.getSelectionModel().getSelectedItem().toString();
+        String postal=txtPostal.getText();
+
+        Customer customer=new Customer(CusId,title,name,dob,salary,address,city,province,postal);
+
+        customerService.updateCustomer(customer);
+
+
+
 
 
     }
