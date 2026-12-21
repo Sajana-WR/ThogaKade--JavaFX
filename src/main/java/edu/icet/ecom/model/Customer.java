@@ -21,6 +21,4 @@ public class Customer {
     private String province;
     private String postalCode;
 
-
-
 }

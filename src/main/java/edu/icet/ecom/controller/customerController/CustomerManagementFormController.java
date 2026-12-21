@@ -9,10 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 
@@ -118,7 +115,21 @@ public class CustomerManagementFormController implements Initializable {
         Customer customer=new Customer(id,title,name,dob,salary,address,city,province,postal);
 
 
-        customerService.addCustomer(customer);
+        boolean isAdded = customerService.addCustomer(customer);
+        if (isAdded){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Customer Added");
+            alert.setHeaderText("Customer Added");
+            alert.showAndWait();
+
+        } else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Customer Not Added");
+            alert.showAndWait();
+
+
+        }
 
         generateId();
 
@@ -130,11 +141,6 @@ public class CustomerManagementFormController implements Initializable {
         txtCity.clear();
         cmbProvince.getSelectionModel().clearSelection();
         txtPostal.clear();
-
-
-
-
-
     }
 
     @FXML
@@ -161,7 +167,23 @@ public class CustomerManagementFormController implements Initializable {
     @FXML
     void btnDeleteOnAction(ActionEvent event) {
         String CustId=txtCusId.getText();
-        customerService.deleteCustomer(CustId);
+        boolean isDeleted=customerService.deleteCustomer(CustId);
+        if (isDeleted){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Customer Deleted");
+            alert.setHeaderText("Customer Deleted");
+            alert.showAndWait();
+
+        }else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Customer Not Deleted");
+            alert.showAndWait();
+
+        }
+
+
+
         generateId();
         cmbTitle.getSelectionModel().clearSelection();
         txtName.clear();
@@ -171,6 +193,8 @@ public class CustomerManagementFormController implements Initializable {
         txtCity.clear();
         cmbProvince.getSelectionModel().clearSelection();
         txtPostal.clear();
+
+
 
     }
 
@@ -188,7 +212,7 @@ public class CustomerManagementFormController implements Initializable {
 
         Customer customer=new Customer(CusId,title,name,dob,salary,address,city,province,postal);
 
-        customerService.updateCustomer(customer);
+        boolean isUpdate=customerService.updateCustomer(customer);
 
 
 

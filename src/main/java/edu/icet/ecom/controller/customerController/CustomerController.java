@@ -11,7 +11,7 @@ public class CustomerController implements CustomerService{
     ObservableList<Customer> customerList = FXCollections.observableArrayList();
 
     @Override
-    public void updateCustomer(Customer customer) {
+    public boolean updateCustomer(Customer customer) {
         try {
             Connection connection = DBConnection.getInstance().getConnection();
             PreparedStatement statement = connection.prepareStatement("UPDATE Customer set CustTitle=?,CustName=?,DOB=?,salary=?,CustAddress=?,City=?,Province=?,PostalCode=? where CustID=?");
@@ -29,6 +29,9 @@ public class CustomerController implements CustomerService{
 
             if (rst > 0) {
                 loadCustomerDetails();
+                return true;
+            }else{
+                return false;
             }
 
 
@@ -38,7 +41,7 @@ public class CustomerController implements CustomerService{
     }
 
     @Override
-    public void addCustomer(Customer customer) {
+    public boolean addCustomer(Customer customer) {
         try {
             Connection conn= DBConnection.getInstance().getConnection();
             PreparedStatement stm=conn.prepareStatement("INSERT INTO Customer VALUES(?,?,?,?,?,?,?,?,?)");
@@ -55,6 +58,9 @@ public class CustomerController implements CustomerService{
             int rst = stm.executeUpdate();
             if (rst > 0) {
                 loadCustomerDetails();
+                return true;
+            }else  {
+                return false;
             }
 
 
@@ -110,14 +116,17 @@ public class CustomerController implements CustomerService{
     }
 
     @Override
-    public void deleteCustomer(String custId) {
+    public boolean deleteCustomer(String custId) {
         try {
             PreparedStatement statement = DBConnection.getInstance().getConnection().prepareStatement("delete from customer where custID=?");
             statement.setObject(1, custId);
             int rst = statement.executeUpdate();
             if (rst > 0) {
                 loadCustomerDetails();
+                return true;
 
+            }else{
+                return false;
             }
         } catch (SQLException e) {
             throw new RuntimeException(e);
