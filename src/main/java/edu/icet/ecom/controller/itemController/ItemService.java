@@ -13,4 +13,6 @@ public interface ItemService {
     String generateItemCode();
 
     boolean updateItem(Item item);
+
+    boolean deleteItem(String code);
 }

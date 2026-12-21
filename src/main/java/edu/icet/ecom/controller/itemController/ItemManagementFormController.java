@@ -107,12 +107,33 @@ public class ItemManagementFormController implements Initializable{
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
+        txtDescription.setText("");
+        //txtItemCode.setText("");
+        txtPackSize.setText("");
+        txtQtyOnHand.setText("");
+        txtUnitPrice.setText("");
 
     }
 
     @FXML
     void btnDeleteOnAction(ActionEvent event) {
+        String code = txtItemCode.getText();
+        boolean isDeleted=itemService.deleteItem(code);
+        if(isDeleted==true){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Delete Item");
+            alert.setHeaderText("Success");
+            alert.setContentText("Item has been deleted");
+            alert.showAndWait();
 
+            btnClearOnAction(event);
+        }else{
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Delete Item");
+            alert.setHeaderText("Error");
+            alert.setContentText("Item has been deleted");
+            alert.showAndWait();
+        }
     }
 
     @FXML

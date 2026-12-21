@@ -113,4 +113,24 @@ public class ItemManagementController implements ItemService{
 
         return false;
     }
+
+    @Override
+    public boolean deleteItem(String code) {
+        try {
+            PreparedStatement statement = DBConnection.getInstance().getConnection().prepareStatement("delete from item where ItemCode=?");
+            statement.setObject(1, code);
+            int rst= statement.executeUpdate();
+            if (rst > 0) {
+                loadItems();
+                return true;
+            }else{
+                return false;
+            }
+
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
 }
