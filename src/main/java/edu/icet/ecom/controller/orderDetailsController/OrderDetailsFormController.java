@@ -1,15 +1,25 @@
-package edu.icet.ecom.controller;
+package edu.icet.ecom.controller.orderDetailsController;
 
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
+import edu.icet.ecom.model.Order;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
-public class OrderDetailsFormController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class OrderDetailsFormController implements Initializable {
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+
+    }
 
     @FXML
     private Button btnAddItem;
@@ -145,6 +155,13 @@ public class OrderDetailsFormController {
     @FXML
     void txtUnitPriceOnAction(ActionEvent event) {
 
+    }
+
+    public void setOrder(Order order) {
+
+        lblOrderId.setText(order.getId());
+        lblCustomerName.setText(order.getCustomerName());
+        lblOrderDate.setText(order.getDate().toString());
     }
 
 }

@@ -2,6 +2,8 @@ package edu.icet.ecom.controller.orderManagementController;
 
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
+import edu.icet.ecom.controller.orderDetailsController.OrderDetailsController;
+import edu.icet.ecom.controller.orderDetailsController.OrderDetailsFormController;
 import edu.icet.ecom.model.Customer;
 import edu.icet.ecom.model.Order;
 import javafx.collections.FXCollections;
@@ -23,6 +25,8 @@ import java.util.Date;
 import java.util.ResourceBundle;
 
 public class OrderManagementFormController implements Initializable {
+    Stage stage = new Stage();
+    OrderDetailsFormController orderDetailsFormController;
 
     ObservableList<Order> orderList = FXCollections.observableArrayList();
     ObservableList<String> customerList = FXCollections.observableArrayList();
@@ -152,9 +156,27 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void btnManageOrderDetailsOnAction(ActionEvent event) {
-        Stage stage = new Stage();
+
         try {
-            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/OrderDetails.fxml"))));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/OrderDetails.fxml"));
+            stage.setScene(new Scene(loader.load()));
+            stage.show();
+
+
+            String oid=txtOrderId.getText();
+            LocalDate date=dpOrderDate.getValue();
+            String cusId=cmbCusId.getValue();
+            String cusName=txtCusName.getText();
+
+            Order order=new Order(oid,date,cusId,cusName);
+
+            OrderDetailsFormController orderDetailsFormController=loader.getController();
+            orderDetailsFormController.setOrder(order);
+
+
+
+
+
 
         } catch (IOException e) {
             throw new RuntimeException(e);
