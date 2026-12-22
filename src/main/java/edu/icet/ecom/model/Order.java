@@ -1,6 +1,8 @@
 package edu.icet.ecom.model;
 
 import lombok.*;
+
+import java.time.LocalDate;
 import java.util.Date;
 
 @Getter
@@ -10,7 +12,7 @@ import java.util.Date;
 @ToString
 public class Order {
     String id;
-    Date date;
+    LocalDate date;
     String customerId;
     String customerName;
 }

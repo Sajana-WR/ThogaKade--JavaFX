@@ -8,14 +8,18 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.ResourceBundle;
 
 public class OrderManagementFormController implements Initializable {
@@ -47,6 +51,15 @@ public class OrderManagementFormController implements Initializable {
         colCusId.setCellValueFactory(new PropertyValueFactory<>("customerId"));
         colOrderDate.setCellValueFactory(new PropertyValueFactory<>("date"));
         colCusName.setCellValueFactory(new PropertyValueFactory<>("customerName"));
+
+        tblOrderDeails.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            if(newValue!=null){
+                txtOrderId.setText(newValue.getId());
+                dpOrderDate.setValue(newValue.getDate());
+                cmbCusId.setValue(newValue.getCustomerId());
+                txtCusName.setText(newValue.getCustomerName());
+            }
+        });
 
 
 
@@ -107,27 +120,103 @@ public class OrderManagementFormController implements Initializable {
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
+        dpOrderDate.setValue(null);
+        txtCusName.clear();
+        cmbCusId.setItems(null);
+        generateOrderId();
+
+        cmbCusId.setItems(customerList);
 
     }
 
     @FXML
     void btnDeleteOnAction(ActionEvent event) {
+        String oid=txtOrderId.getText();
+        boolean isDeleted=orderService.deleteOrderId(oid);
+        if(isDeleted){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Delete Order");
+            alert.setHeaderText("Order Deleted");
+            alert.showAndWait();
 
+            generateOrderId();
+            btnClearOnAction(event);
+
+        }else {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Delete Order");
+            alert.setHeaderText("Order Deleted");
+            alert.showAndWait();
+        }
     }
 
     @FXML
     void btnManageOrderDetailsOnAction(ActionEvent event) {
+        Stage stage = new Stage();
+        try {
+            stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/view/OrderDetails.fxml"))));
 
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
     void btnNewOrderOnAction(ActionEvent event) {
+        String id=txtOrderId.getText();
+        LocalDate date=dpOrderDate.getValue();
+        String customerID=cmbCusId.getValue();
+        String customerName=txtCusName.getText();
+
+        Order order=new Order(id,date,customerID,customerName);
+
+        boolean isAdded=orderService.addOrder(order);
+
+        if(isAdded){
+            generateOrderId();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Order Created");
+            alert.setHeaderText("Order Created");
+            alert.showAndWait();
+
+            dpOrderDate.setValue(null);
+            cmbCusId.setValue(null);
+            txtCusName.setText(null);
+        }else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Error adding order");
+            alert.setContentText("Order already exists");
+            alert.showAndWait();
+        }
 
     }
 
     @FXML
     void btnUpdateOnAction(ActionEvent event) {
+        String id=txtOrderId.getText();
+        LocalDate date=dpOrderDate.getValue();
+        String customerID=cmbCusId.getValue();
+        String customerName=txtCusName.getText();
 
+        Order order=new Order(id,date,customerID,customerName);
+
+        boolean isUpdated=orderService.updateOrder(order);
+        if (isUpdated){
+            generateOrderId();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Order Updated");
+            alert.setHeaderText("Order Updated");
+            alert.showAndWait();
+
+        }else {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Error updating order");
+            alert.setContentText("Order already exists");
+            alert.showAndWait();
+
+        }
     }
 
     @FXML
