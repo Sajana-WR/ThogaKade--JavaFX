@@ -170,6 +170,8 @@ public class OrderManagementFormController implements Initializable {
 
             Order order=new Order(oid,date,cusId,cusName);
 
+
+
             OrderDetailsFormController orderDetailsFormController=loader.getController();
             orderDetailsFormController.setOrder(order);
 

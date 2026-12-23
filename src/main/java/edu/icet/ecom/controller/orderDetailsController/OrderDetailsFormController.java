@@ -2,7 +2,11 @@ package edu.icet.ecom.controller.orderDetailsController;
 
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
+import edu.icet.ecom.controller.orderManagementController.OrderService;
 import edu.icet.ecom.model.Order;
+import edu.icet.ecom.model.OrderDetail;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -16,9 +20,14 @@ import java.util.ResourceBundle;
 
 public class OrderDetailsFormController implements Initializable {
 
+    ObservableList<String> orderDetailsList = FXCollections.observableArrayList();
+    OrderDetailsService orderService=new OrderDetailsController();
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
+
+        orderDetailsList=orderService.loadItems();
+        cmbItemCode.setItems(orderDetailsList);
     }
 
     @FXML
@@ -40,7 +49,7 @@ public class OrderDetailsFormController implements Initializable {
     private Button btnUpdate;
 
     @FXML
-    private JFXComboBox<?> cmbItemCode;
+    private JFXComboBox<String> cmbItemCode;
 
     @FXML
     private TableColumn<?, ?> colDescription;
@@ -162,6 +171,7 @@ public class OrderDetailsFormController implements Initializable {
         lblOrderId.setText(order.getId());
         lblCustomerName.setText(order.getCustomerName());
         lblOrderDate.setText(order.getDate().toString());
+
     }
 
 }
