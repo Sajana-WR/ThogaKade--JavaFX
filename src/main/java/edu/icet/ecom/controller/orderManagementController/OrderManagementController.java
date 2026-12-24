@@ -14,6 +14,7 @@ import javafx.collections.ObservableList;
 public class OrderManagementController implements OrderService {
     ObservableList<Order> orderList = FXCollections.observableArrayList();
     ObservableList<String> customerList = FXCollections.observableArrayList();
+
     @Override
     public ObservableList<Order> loadOrders() {
         try {

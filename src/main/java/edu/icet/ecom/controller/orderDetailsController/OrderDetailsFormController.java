@@ -3,8 +3,10 @@ package edu.icet.ecom.controller.orderDetailsController;
 import com.jfoenix.controls.JFXComboBox;
 import com.jfoenix.controls.JFXTextField;
 import edu.icet.ecom.controller.orderManagementController.OrderService;
+import edu.icet.ecom.model.Item;
 import edu.icet.ecom.model.Order;
 import edu.icet.ecom.model.OrderDetail;
+import edu.icet.ecom.model.OrderItemDetail;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -14,20 +16,32 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
 public class OrderDetailsFormController implements Initializable {
 
-    ObservableList<String> orderDetailsList = FXCollections.observableArrayList();
-    OrderDetailsService orderService=new OrderDetailsController();
+    ObservableList<String> itemIdList = FXCollections.observableArrayList();
+    ObservableList<OrderItemDetail> orderDetailList = FXCollections.observableArrayList();
+    OrderDetailsService orderDetailsService=new OrderDetailsController();
     @Override
     public void initialize(URL location, ResourceBundle resources) {
 
 
-        orderDetailsList=orderService.loadItems();
-        cmbItemCode.setItems(orderDetailsList);
+        itemIdList=orderDetailsService.loadItemids();
+        cmbItemCode.setItems(itemIdList);
+
+        colItemCode.setCellValueFactory(new PropertyValueFactory<>("itemCode"));
+        colDescription.setCellValueFactory(new PropertyValueFactory<>("description"));
+        colUnitPrice.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        colQty.setCellValueFactory(new PropertyValueFactory<>("orderQty"));
+        colDiscount.setCellValueFactory(new PropertyValueFactory<>("discount"));
+        colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
+
+
+
     }
 
     @FXML
@@ -88,7 +102,7 @@ public class OrderDetailsFormController implements Initializable {
     private Label lblSubtotal;
 
     @FXML
-    private TableView<?> tblOrderItemDetails;
+    private TableView<OrderItemDetail> tblOrderItemDetails;
 
     @FXML
     private JFXTextField txtAvailableQty;
@@ -143,6 +157,8 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void cmbItemCodeOnAction(ActionEvent event) {
+        String itemCode=cmbItemCode.getValue();
+        Item item=orderDetailsService.setItems(itemCode);
 
     }
 
@@ -171,6 +187,10 @@ public class OrderDetailsFormController implements Initializable {
         lblOrderId.setText(order.getId());
         lblCustomerName.setText(order.getCustomerName());
         lblOrderDate.setText(order.getDate().toString());
+
+        orderDetailList=orderDetailsService.getOrderDetails(order.getId());
+
+        tblOrderItemDetails.setItems(orderDetailList);
 
     }
 
