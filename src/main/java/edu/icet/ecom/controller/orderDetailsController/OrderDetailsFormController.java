@@ -183,6 +183,17 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void btnUpdateOnAction(ActionEvent event) {
+        String code=cmbItemCode.getValue();
+        String description=txtDescription.getText();
+        double unitPrice=Double.parseDouble(txtUnitPrice.getText());
+        int orderQty=Integer.parseInt(txtOrderQty.getText());
+        int discount=Integer.parseInt(txtDiscount.getText());
+
+        int index=tblOrderItemDetails.getSelectionModel().getSelectedIndex();
+
+        orderDetailList.set(index,new OrderItemDetail(code,description,unitPrice,orderQty,discount));
+
+
 
     }
 
