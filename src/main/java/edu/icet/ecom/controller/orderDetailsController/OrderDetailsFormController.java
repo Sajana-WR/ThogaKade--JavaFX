@@ -40,6 +40,18 @@ public class OrderDetailsFormController implements Initializable {
         colDiscount.setCellValueFactory(new PropertyValueFactory<>("discount"));
         colTotal.setCellValueFactory(new PropertyValueFactory<>("total"));
 
+        txtOrderQty.textProperty().addListener((observable, oldValue, newValue) -> {
+           calculateItemTotal();
+        });
+
+        txtDiscount.textProperty().addListener((observable, oldValue, newValue) -> {
+           calculateItemTotal();
+        });
+
+        txtUnitPrice.textProperty().addListener((observable, oldValue, newValue) -> {
+            calculateItemTotal();
+        });
+
 
 
     }
@@ -198,6 +210,17 @@ public class OrderDetailsFormController implements Initializable {
 
         tblOrderItemDetails.setItems(orderDetailList);
 
+
+    }
+
+    public void calculateItemTotal(){
+        double unitPrice=Double.parseDouble(txtUnitPrice.getText());
+        int qty=Integer.parseInt(txtOrderQty.getText());
+        int discount=Integer.parseInt(txtDiscount.getText());
+
+        double subtotal=unitPrice*qty;
+        double total=subtotal-subtotal*discount/100;
+        txtItemTotal.setText(String.valueOf(total));
     }
 
 }
