@@ -13,4 +13,6 @@ public interface OrderDetailsService {
     Item setItems(String itemCode);
 
     ObservableList<OrderItemDetail> getOrderDetails(String id);
+
+    boolean addOrderItemDetails(OrderItemDetail orderItemDetail);
 }

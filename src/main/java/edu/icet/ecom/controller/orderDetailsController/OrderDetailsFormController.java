@@ -140,6 +140,16 @@ public class OrderDetailsFormController implements Initializable {
     @FXML
     void btnAddItemOnAction(ActionEvent event) {
 
+        String itemCode=cmbItemCode.getSelectionModel().getSelectedItem().toString();
+        String description=txtDescription.getText();
+        double unitPrice=Double.parseDouble(txtUnitPrice.getText());
+        int orderQty=Integer.parseInt(txtOrderQty.getText());
+        int discount=Integer.parseInt(txtDiscount.getText());
+
+        OrderItemDetail orderItemDetail=new OrderItemDetail(itemCode,description,unitPrice,orderQty,discount);
+        orderDetailList.add(orderItemDetail);
+        boolean isAdded=orderDetailsService.addOrderItemDetails(orderItemDetail);
+
     }
 
     @FXML
@@ -178,6 +188,7 @@ public class OrderDetailsFormController implements Initializable {
         txtAvailableQty.setText(item.getQtyOnHand()+"");
 
 
+
     }
 
     @FXML
@@ -211,6 +222,7 @@ public class OrderDetailsFormController implements Initializable {
         tblOrderItemDetails.setItems(orderDetailList);
 
 
+
     }
 
     public void calculateItemTotal(){
@@ -221,6 +233,7 @@ public class OrderDetailsFormController implements Initializable {
         double subtotal=unitPrice*qty;
         double total=subtotal-subtotal*discount/100;
         txtItemTotal.setText(String.valueOf(total));
+
     }
 
 }
