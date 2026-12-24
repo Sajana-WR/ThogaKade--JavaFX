@@ -2,11 +2,11 @@ package edu.icet.ecom.controller.orderDetailsController;
 
 import edu.icet.ecom.db.DBConnection;
 import edu.icet.ecom.model.Item;
-import edu.icet.ecom.model.OrderDetail;
 import edu.icet.ecom.model.OrderItemDetail;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
+import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -76,6 +76,70 @@ public class OrderDetailsController implements OrderDetailsService{
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    @Override
+    public boolean confirmOrder(String oid, ObservableList<OrderItemDetail> orderDetailList) {
+        Connection connection=null;
+        try {
+            connection = DBConnection.getInstance().getConnection();
+            connection.setAutoCommit(false);
+            PreparedStatement statement = connection.prepareStatement("insert into orderdetail values(?,?,?,?)");
+            for(OrderItemDetail item:orderDetailList){
+                statement.setObject(1,oid);
+                statement.setObject(2,item.getItemCode());
+                statement.setObject(3,item.getOrderQty());
+                statement.setObject(4,item.getDiscount());
+                int rst = statement.executeUpdate();
+
+                if(rst<=0){
+                    connection.rollback();
+                    return false;
+
+                }else{
+                    boolean isUpdated=updateStock(item.getItemCode(),item.getOrderQty(),connection);
+                    if (!isUpdated) {
+                        connection.rollback();
+                        return false;
+                    }
+                }
+            }
+            connection.commit();
+            return true;
+
+
+        } catch (SQLException e) {
+            try {
+                connection.rollback();
+            } catch (SQLException ex) {
+                throw new RuntimeException(ex);
+            }
+            throw new RuntimeException(e);
+        }finally {
+            try {
+                connection.setAutoCommit(true);
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    private boolean updateStock(String itemCode, int orderQty, Connection connection) throws SQLException {
+
+
+
+            PreparedStatement statement = connection.prepareStatement("UPDATE item set QtyOnHand=QtyOnHand-? where ItemCode=?");
+            statement.setObject(1,orderQty);
+            statement.setObject(2,itemCode);
+            int rst = statement.executeUpdate();
+            if(rst<=0){
+
+                return false;
+            }
+
+            return true;
+
+
     }
 
 }

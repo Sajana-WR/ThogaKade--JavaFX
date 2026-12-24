@@ -158,6 +158,8 @@ public class OrderDetailsFormController implements Initializable {
         OrderItemDetail orderItemDetail=new OrderItemDetail(itemCode,description,unitPrice,orderQty,discount);
         orderDetailList.add(orderItemDetail);
 
+        calculateOrderTotal();
+
 
     }
 
@@ -168,11 +170,24 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
+        cmbItemCode.setItems(null);
+        txtDescription.clear();
+        txtDiscount.clear();
+        txtItemTotal.clear();
+        txtOrderQty.clear();
+        txtPackSize.clear();
+        txtUnitPrice.clear();
+        txtAvailableQty.clear();
 
     }
 
     @FXML
     void btnConfirmOnAction(ActionEvent event) {
+        String oid=lblOrderId.getText();
+
+        boolean isConfirmed=orderDetailsService.confirmOrder(oid,orderDetailList);
+
+
 
     }
 
@@ -247,6 +262,8 @@ public class OrderDetailsFormController implements Initializable {
 
         tblOrderItemDetails.setItems(orderDetailList);
 
+        calculateOrderTotal();
+
 
 
     }
@@ -257,9 +274,38 @@ public class OrderDetailsFormController implements Initializable {
         int discount=Integer.parseInt(txtDiscount.getText());
 
         double subtotal=unitPrice*qty;
+
+
         double total=subtotal-subtotal*discount/100;
+
         txtItemTotal.setText(String.valueOf(total));
 
+    }
+    private void calculateOrderTotal() {
+
+        double subtotal = 0;
+        double totalDiscount = 0;
+        double grandTotal = 0;
+
+        for (OrderItemDetail item : orderDetailList) {
+
+            double itemSubtotal =
+                    item.getUnitPrice() * item.getOrderQty();
+
+            double itemDiscount =
+                    itemSubtotal * item.getDiscount() / 100;
+
+            subtotal += itemSubtotal;
+            totalDiscount += itemDiscount;
+        }
+
+        grandTotal = subtotal - totalDiscount;
+
+        lblSubtotal.setText(String.format("%.2f", subtotal));
+
+        lblDiscount.setText(String.format("%.2f", totalDiscount));
+
+        lblGrandTotal.setText(String.format("%.2f", grandTotal));
     }
 
 }
