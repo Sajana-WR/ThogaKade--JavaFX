@@ -52,6 +52,15 @@ public class OrderDetailsFormController implements Initializable {
             calculateItemTotal();
         });
 
+        tblOrderItemDetails.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+            cmbItemCode.setValue(newValue.getItemCode());
+            txtOrderQty.setText(String.valueOf(newValue.getOrderQty()));
+            txtDiscount.setText(String.valueOf(newValue.getDiscount()));
+
+
+
+        });
+
 
 
     }
@@ -148,7 +157,7 @@ public class OrderDetailsFormController implements Initializable {
 
         OrderItemDetail orderItemDetail=new OrderItemDetail(itemCode,description,unitPrice,orderQty,discount);
         orderDetailList.add(orderItemDetail);
-        boolean isAdded=orderDetailsService.addOrderItemDetails(orderItemDetail);
+
 
     }
 

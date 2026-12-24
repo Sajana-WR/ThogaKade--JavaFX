@@ -78,13 +78,4 @@ public class OrderDetailsController implements OrderDetailsService{
         }
     }
 
-    @Override
-    public boolean addOrderItemDetails(OrderItemDetail orderItemDetail) {
-        try {
-            PreparedStatement statement = DBConnection.getInstance().getConnection().prepareStatement("");
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        return true;
-    }
 }

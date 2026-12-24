@@ -14,5 +14,5 @@ public interface OrderDetailsService {
 
     ObservableList<OrderItemDetail> getOrderDetails(String id);
 
-    boolean addOrderItemDetails(OrderItemDetail orderItemDetail);
+
 }
