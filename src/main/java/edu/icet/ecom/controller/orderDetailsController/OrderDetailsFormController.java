@@ -160,6 +160,12 @@ public class OrderDetailsFormController implements Initializable {
         String itemCode=cmbItemCode.getValue();
         Item item=orderDetailsService.setItems(itemCode);
 
+        txtDescription.setText(item.getDescription());
+        txtPackSize.setText(item.getPackSize());
+        txtUnitPrice.setText(item.getUnitPrice()+"");
+        txtAvailableQty.setText(item.getQtyOnHand()+"");
+
+
     }
 
     @FXML

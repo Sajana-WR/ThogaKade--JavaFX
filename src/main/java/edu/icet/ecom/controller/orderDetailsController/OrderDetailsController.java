@@ -40,10 +40,10 @@ public class OrderDetailsController implements OrderDetailsService{
             ResultSet resultSet = statement.executeQuery();
             if (resultSet.next()){
                 Item item=new Item(
-                        resultSet.getString("code"),
-                        resultSet.getString("description"),
-                        resultSet.getString("packSize"),
-                        resultSet.getDouble("unitPrice"),
+                        resultSet.getString("itemCode"),
+                        resultSet.getString("Description"),
+                        resultSet.getString("PackSize"),
+                        resultSet.getDouble("UnitPrice"),
                         resultSet.getInt("QtyOnHand")
 
                 );
