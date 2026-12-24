@@ -178,6 +178,12 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void btnRemoveOnAction(ActionEvent event) {
+        int index=tblOrderItemDetails.getSelectionModel().getSelectedIndex();
+
+        orderDetailList.remove(index);
+
+        System.out.println(orderDetailList);
+
 
     }
 
