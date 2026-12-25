@@ -48,6 +48,12 @@ public class OrderDetailsFormController implements Initializable {
 
 
         tblOrderItemDetails.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
+
+            if(newValue==null){
+                return;
+            }
+
+
             cmbItemCode.setValue(newValue.getItemCode());
             txtOrderQty.setText(String.valueOf(newValue.getOrderQty()));
             txtDiscount.setText(String.valueOf(newValue.getDiscount()));
@@ -205,10 +211,13 @@ public class OrderDetailsFormController implements Initializable {
     @FXML
     void btnRemoveOnAction(ActionEvent event) {
         int index=tblOrderItemDetails.getSelectionModel().getSelectedIndex();
-
+        String itemCode=tblOrderItemDetails.getItems().get(index).getItemCode();
         orderDetailList.remove(index);
 
-        System.out.println(orderDetailList);
+
+
+
+
 
 
     }

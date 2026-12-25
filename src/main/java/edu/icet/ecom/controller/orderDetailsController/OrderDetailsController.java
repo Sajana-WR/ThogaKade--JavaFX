@@ -81,33 +81,59 @@ public class OrderDetailsController implements OrderDetailsService{
     @Override
     public boolean confirmOrder(String oid, ObservableList<OrderItemDetail> orderDetailList) {
         Connection connection=null;
+
         try {
             connection = DBConnection.getInstance().getConnection();
             connection.setAutoCommit(false);
             PreparedStatement statement = connection.prepareStatement("insert into orderdetail values(?,?,?,?)");
-            L1:for(OrderItemDetail item:orderDetailList){
-                if(!isItemExist(item.getItemCode(),oid,connection)) {
+            PreparedStatement statement1 = connection.prepareStatement("select * from orderdetail where OrderID=?");
+            statement1.setObject(1,oid);
+            ResultSet rst1 = statement1.executeQuery();
 
-                    statement.setObject(1, oid);
-                    statement.setObject(2, item.getItemCode());
-                    statement.setObject(3, item.getOrderQty());
-                    statement.setObject(4, item.getDiscount());
-                    int rst = statement.executeUpdate();
-
-                    if (rst <= 0) {
-                        connection.rollback();
-                        return false;
-                    } else {
-                        boolean isUpdated = updateStock(item.getItemCode(), item.getOrderQty(), connection);
-                        if (!isUpdated) {
-                            connection.rollback();
-                            return false;
-                        }
+            while (rst1.next()) {
+                String icode=rst1.getString("itemCode");
+                boolean isExist=false;
+                for(OrderItemDetail item:orderDetailList){
+                    if(item.getItemCode().equals(icode)){
+                        isExist=true;
+                        break;
                     }
-                }else{
-                    continue L1;
+                }
+                if(!isExist){
+                    removeItem(icode,oid,connection);
                 }
             }
+
+
+
+                L1:for (OrderItemDetail item : orderDetailList) {
+
+                    if (!isItemExist(item.getItemCode(), oid, connection)) {
+
+                        statement.setObject(1, oid);
+                        statement.setObject(2, item.getItemCode());
+                        statement.setObject(3, item.getOrderQty());
+                        statement.setObject(4, item.getDiscount());
+                        int rst = statement.executeUpdate();
+
+                        if (rst <= 0) {
+                            connection.rollback();
+                            return false;
+                        } else {
+                            boolean isUpdated = updateStock(item.getItemCode(), item.getOrderQty(), connection);
+                            if (!isUpdated) {
+                                connection.rollback();
+                                return false;
+                            }
+                        }
+                    } else {
+
+                        if (!isItemChanged(item.getOrderQty(), item.getDiscount(), item.getItemCode(), connection, oid)) {
+                            continue L1;
+                        }
+                    }
+                }
+
             connection.commit();
             return true;
 
@@ -126,6 +152,47 @@ public class OrderDetailsController implements OrderDetailsService{
                 throw new RuntimeException(e);
             }
         }
+    }
+
+    private void removeItem(String icode, String oid, Connection connection) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("delete from orderdetail where ItemCode=? and OrderID=?");
+        statement.setObject(1, icode);
+        statement.setObject(2, oid);
+        int rst = statement.executeUpdate();
+        if (rst <= 0) {
+            connection.rollback();
+        }
+    }
+
+
+    private boolean isItemChanged(int orderQty, int discount, String itemCode, Connection connection, String oid) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("select orderdetail.OrderQTY,orderdetail.Discount from orderdetail where OrderID=? and ItemCode=?");
+        statement.setObject(1, oid);
+        statement.setObject(2, itemCode);
+        ResultSet resultSet = statement.executeQuery();
+        while(resultSet.next()){
+            int qty=resultSet.getInt("OrderQTY");
+            double dis=resultSet.getDouble("Discount");
+
+            if(qty!=orderQty){
+                PreparedStatement statement1 = connection.prepareStatement("update orderdetail set OrderQTY=? where OrderID=?");
+                statement1.setObject(1, orderQty);
+                statement1.setObject(2, oid);
+                int rst = statement1.executeUpdate();
+                return true;
+            }else if(dis!=discount){
+                PreparedStatement statement1 = connection.prepareStatement("update orderdetail set Discount=? where OrderID=?");
+                statement1.setObject(1, discount);
+                statement1.setObject(2, oid);
+                int rst = statement1.executeUpdate();
+                return true;
+            }else {
+
+                return false;
+            }
+        }
+
+        return false;
     }
 
     private boolean isItemExist(String itemCode, String oid, Connection connection) throws SQLException {

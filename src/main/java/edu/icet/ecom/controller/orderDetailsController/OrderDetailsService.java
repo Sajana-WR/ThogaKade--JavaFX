@@ -16,4 +16,6 @@ public interface OrderDetailsService {
 
 
     boolean confirmOrder(String oid, ObservableList<OrderItemDetail> orderDetailList);
+
+
 }
