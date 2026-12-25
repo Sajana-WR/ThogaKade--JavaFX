@@ -12,10 +12,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.net.URL;
@@ -48,9 +45,7 @@ public class OrderDetailsFormController implements Initializable {
            calculateItemTotal();
         });
 
-        txtUnitPrice.textProperty().addListener((observable, oldValue, newValue) -> {
-            calculateItemTotal();
-        });
+
 
         tblOrderItemDetails.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
             cmbItemCode.setValue(newValue.getItemCode());
@@ -187,6 +182,22 @@ public class OrderDetailsFormController implements Initializable {
 
         boolean isConfirmed=orderDetailsService.confirmOrder(oid,orderDetailList);
 
+        if(isConfirmed){
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Confirmation");
+            alert.setHeaderText("Confirmation");
+            alert.setContentText("Order has been confirmed!");
+            alert.showAndWait();
+        }else{
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("Error");
+            alert.setContentText("Order has not been confirmed!");
+            alert.showAndWait();
+
+
+        }
+
 
 
     }
@@ -269,16 +280,23 @@ public class OrderDetailsFormController implements Initializable {
     }
 
     public void calculateItemTotal(){
-        double unitPrice=Double.parseDouble(txtUnitPrice.getText());
-        int qty=Integer.parseInt(txtOrderQty.getText());
-        int discount=Integer.parseInt(txtDiscount.getText());
-
-        double subtotal=unitPrice*qty;
 
 
-        double total=subtotal-subtotal*discount/100;
+            try {
+                double unitPrice = Double.parseDouble(txtUnitPrice.getText());
+                int qty = Integer.parseInt(txtOrderQty.getText());
+                int discount =Integer.parseInt(txtDiscount.getText());
 
-        txtItemTotal.setText(String.valueOf(total));
+                double subtotal = unitPrice * qty;
+
+
+                double total = subtotal - subtotal * discount / 100;
+
+                txtItemTotal.setText(String.valueOf(total));
+            }catch (NumberFormatException e){
+                txtItemTotal.setText("0");
+            }
+
 
     }
     private void calculateOrderTotal() {

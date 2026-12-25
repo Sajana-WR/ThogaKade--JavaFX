@@ -85,23 +85,27 @@ public class OrderDetailsController implements OrderDetailsService{
             connection = DBConnection.getInstance().getConnection();
             connection.setAutoCommit(false);
             PreparedStatement statement = connection.prepareStatement("insert into orderdetail values(?,?,?,?)");
-            for(OrderItemDetail item:orderDetailList){
-                statement.setObject(1,oid);
-                statement.setObject(2,item.getItemCode());
-                statement.setObject(3,item.getOrderQty());
-                statement.setObject(4,item.getDiscount());
-                int rst = statement.executeUpdate();
+            L1:for(OrderItemDetail item:orderDetailList){
+                if(!isItemExist(item.getItemCode(),oid,connection)) {
 
-                if(rst<=0){
-                    connection.rollback();
-                    return false;
+                    statement.setObject(1, oid);
+                    statement.setObject(2, item.getItemCode());
+                    statement.setObject(3, item.getOrderQty());
+                    statement.setObject(4, item.getDiscount());
+                    int rst = statement.executeUpdate();
 
-                }else{
-                    boolean isUpdated=updateStock(item.getItemCode(),item.getOrderQty(),connection);
-                    if (!isUpdated) {
+                    if (rst <= 0) {
                         connection.rollback();
                         return false;
+                    } else {
+                        boolean isUpdated = updateStock(item.getItemCode(), item.getOrderQty(), connection);
+                        if (!isUpdated) {
+                            connection.rollback();
+                            return false;
+                        }
                     }
+                }else{
+                    continue L1;
                 }
             }
             connection.commit();
@@ -123,6 +127,19 @@ public class OrderDetailsController implements OrderDetailsService{
             }
         }
     }
+
+    private boolean isItemExist(String itemCode, String oid, Connection connection) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("select * from orderdetail where OrderID=? and ItemCode=?");
+        statement.setObject(1, oid);
+        statement.setObject(2, itemCode);
+        ResultSet resultSet = statement.executeQuery();
+        if(resultSet.next()){
+            return true;
+        }
+        return false;
+    }
+
+
 
     private boolean updateStock(String itemCode, int orderQty, Connection connection) throws SQLException {
 
