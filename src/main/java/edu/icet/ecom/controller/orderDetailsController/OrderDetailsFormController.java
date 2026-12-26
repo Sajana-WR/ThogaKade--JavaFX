@@ -149,17 +149,40 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void btnAddItemOnAction(ActionEvent event) {
+            int qtyOnHand=Integer.parseInt(txtAvailableQty.getText());
+        try {
+            String itemCode=cmbItemCode.getSelectionModel().getSelectedItem().toString();
+            String description=txtDescription.getText();
+            double unitPrice=Double.parseDouble(txtUnitPrice.getText());
+            int orderQty=Integer.parseInt(txtOrderQty.getText());
 
-        String itemCode=cmbItemCode.getSelectionModel().getSelectedItem().toString();
-        String description=txtDescription.getText();
-        double unitPrice=Double.parseDouble(txtUnitPrice.getText());
-        int orderQty=Integer.parseInt(txtOrderQty.getText());
-        int discount=Integer.parseInt(txtDiscount.getText());
+            int discount=Integer.parseInt(txtDiscount.getText());
 
-        OrderItemDetail orderItemDetail=new OrderItemDetail(itemCode,description,unitPrice,orderQty,discount);
-        orderDetailList.add(orderItemDetail);
+            if(qtyOnHand>=orderQty){
+                OrderItemDetail orderItemDetail=new OrderItemDetail(itemCode,description,unitPrice,orderQty,discount);
+                orderDetailList.add(orderItemDetail);
+                setQuantity(orderQty);
 
-        calculateOrderTotal();
+            }else{
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Error");
+                alert.setHeaderText("Error");
+                alert.setContentText("Quantity exceeded cant add this item");
+                alert.showAndWait();
+            }
+
+
+            calculateOrderTotal();
+
+        }catch (NumberFormatException e){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Invalid Input");
+            alert.setHeaderText("Number Format Error");
+            alert.setContentText("Please enter a valid number.");
+            alert.showAndWait();
+
+        }
+
 
 
     }
@@ -171,7 +194,7 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void btnClearOnAction(ActionEvent event) {
-        cmbItemCode.setItems(null);
+
         txtDescription.clear();
         txtDiscount.clear();
         txtItemTotal.clear();
@@ -210,12 +233,17 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void btnRemoveOnAction(ActionEvent event) {
+
         int index=tblOrderItemDetails.getSelectionModel().getSelectedIndex();
         String itemCode=tblOrderItemDetails.getItems().get(index).getItemCode();
         orderDetailList.remove(index);
-
+        int orderQty=Integer.parseInt(txtOrderQty.getText());
 
         calculateOrderTotal();
+
+        setQuantity(orderQty);
+
+
 
 
 
@@ -224,17 +252,34 @@ public class OrderDetailsFormController implements Initializable {
 
     @FXML
     void btnUpdateOnAction(ActionEvent event) {
-        String code=cmbItemCode.getValue();
-        String description=txtDescription.getText();
-        double unitPrice=Double.parseDouble(txtUnitPrice.getText());
-        int orderQty=Integer.parseInt(txtOrderQty.getText());
-        int discount=Integer.parseInt(txtDiscount.getText());
+        int QtyOnHand=Integer.parseInt(txtAvailableQty.getText());
+        try {
+            String code = cmbItemCode.getValue();
+            String description = txtDescription.getText();
+            double unitPrice = Double.parseDouble(txtUnitPrice.getText());
+            int orderQty = Integer.parseInt(txtOrderQty.getText());
+            int discount = Integer.parseInt(txtDiscount.getText());
 
-        int index=tblOrderItemDetails.getSelectionModel().getSelectedIndex();
+            int index = tblOrderItemDetails.getSelectionModel().getSelectedIndex();
+            if(QtyOnHand>=orderQty){
+                orderDetailList.set(index, new OrderItemDetail(code, description, unitPrice, orderQty, discount));
+                calculateOrderTotal();
+                setQuantity(orderQty);
+            } else{
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("Error");
+                alert.setContentText("Quantity exceeded cant update this item");
+                alert.showAndWait();
+            }
 
-        orderDetailList.set(index,new OrderItemDetail(code,description,unitPrice,orderQty,discount));
-
-        calculateOrderTotal();
+        }catch (NumberFormatException e){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Invalid Input");
+            alert.setHeaderText("Number Format Error");
+            alert.setContentText("Please enter a valid number.");
+            alert.showAndWait();
+        }
 
     }
 
@@ -333,6 +378,11 @@ public class OrderDetailsFormController implements Initializable {
         lblDiscount.setText(String.format("%.2f", totalDiscount));
 
         lblGrandTotal.setText(String.format("%.2f", grandTotal));
+    }
+    public void setQuantity(int quantity) {
+        int QtyOnHand=Integer.parseInt(txtAvailableQty.getText());
+        int newQty=Math.abs(QtyOnHand-quantity);
+        txtAvailableQty.setText(String.valueOf(newQty));
     }
 
 }

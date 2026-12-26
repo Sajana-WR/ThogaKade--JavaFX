@@ -5,6 +5,7 @@ import edu.icet.ecom.model.Item;
 import edu.icet.ecom.model.OrderItemDetail;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.control.Alert;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -27,9 +28,13 @@ public class OrderDetailsController implements OrderDetailsService{
 
             return itemIdList;
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("SQL Error");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
-
+        return null;
     }
 
     @Override
@@ -51,7 +56,11 @@ public class OrderDetailsController implements OrderDetailsService{
                 return item;
             }
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("SQL Error");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
         return null;
     }
@@ -74,8 +83,13 @@ public class OrderDetailsController implements OrderDetailsService{
 
             return orderDetailList;
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("SQL Error");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
+        return null;
     }
 
     @Override
@@ -92,8 +106,11 @@ public class OrderDetailsController implements OrderDetailsService{
 
             while (rst1.next()) {
                 String icode=rst1.getString("itemCode");
+                int oqty=rst1.getInt("orderQty");
                 boolean isExist=false;
+
                 for(OrderItemDetail item:orderDetailList){
+
                     if(item.getItemCode().equals(icode)){
                         isExist=true;
                         break;
@@ -101,6 +118,7 @@ public class OrderDetailsController implements OrderDetailsService{
                 }
                 if(!isExist){
                     removeItem(icode,oid,connection);
+                    updateStock(icode,oqty,connection);
                 }
             }
 
@@ -108,7 +126,7 @@ public class OrderDetailsController implements OrderDetailsService{
 
                 L1:for (OrderItemDetail item : orderDetailList) {
 
-                    if (!isItemExist(item.getItemCode(), oid, connection)) {
+                    if (!isOrderExist(item.getItemCode(), oid, connection)) {
 
                         statement.setObject(1, oid);
                         statement.setObject(2, item.getItemCode());
@@ -130,6 +148,9 @@ public class OrderDetailsController implements OrderDetailsService{
 
                         if (!isItemChanged(item.getOrderQty(), item.getDiscount(), item.getItemCode(), connection, oid)) {
                             continue L1;
+                        }else{
+                           updateStock(item.getItemCode(), item.getOrderQty(), connection);
+
                         }
                     }
                 }
@@ -142,16 +163,29 @@ public class OrderDetailsController implements OrderDetailsService{
             try {
                 connection.rollback();
             } catch (SQLException ex) {
-                throw new RuntimeException(ex);
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("SQL Error");
+                alert.setContentText(e.getMessage());
+                alert.showAndWait();
             }
-            throw new RuntimeException(e);
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText("SQL Error");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }finally {
             try {
                 connection.setAutoCommit(true);
             } catch (SQLException e) {
-                throw new RuntimeException(e);
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Error");
+                alert.setHeaderText("SQL Error");
+                alert.setContentText(e.getMessage());
+                alert.showAndWait();
             }
         }
+        return false;
     }
 
     private void removeItem(String icode, String oid, Connection connection) throws SQLException {
@@ -195,7 +229,7 @@ public class OrderDetailsController implements OrderDetailsService{
         return false;
     }
 
-    private boolean isItemExist(String itemCode, String oid, Connection connection) throws SQLException {
+    private boolean isOrderExist(String itemCode, String oid, Connection connection) throws SQLException {
         PreparedStatement statement = connection.prepareStatement("select * from orderdetail where OrderID=? and ItemCode=?");
         statement.setObject(1, oid);
         statement.setObject(2, itemCode);
@@ -212,7 +246,7 @@ public class OrderDetailsController implements OrderDetailsService{
 
 
 
-            PreparedStatement statement = connection.prepareStatement("UPDATE item set QtyOnHand=QtyOnHand-? where ItemCode=?");
+            PreparedStatement statement = connection.prepareStatement("UPDATE item set QtyOnHand=ABS(QtyOnHand-?) where ItemCode=?");
             statement.setObject(1,orderQty);
             statement.setObject(2,itemCode);
             int rst = statement.executeUpdate();
