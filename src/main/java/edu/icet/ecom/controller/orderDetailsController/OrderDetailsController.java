@@ -209,25 +209,23 @@ public class OrderDetailsController implements OrderDetailsService{
         statement.setObject(2, itemCode);
         ResultSet resultSet = statement.executeQuery();
         while(resultSet.next()){
-            int qty=resultSet.getInt("OrderQTY");
-            double dis=resultSet.getDouble("Discount");
 
-            if(qty!=orderQty){
-                PreparedStatement statement1 = connection.prepareStatement("update orderdetail set OrderQTY=? where OrderID=?");
+
+
+                PreparedStatement statement1 = connection.prepareStatement("update orderdetail set OrderQTY=?,Discount=? where OrderID=? AND ItemCode=?");
                 statement1.setObject(1, orderQty);
-                statement1.setObject(2, oid);
-                int rst = statement1.executeUpdate();
-                return true;
-            }else if(dis!=discount){
-                PreparedStatement statement1 = connection.prepareStatement("update orderdetail set Discount=? where OrderID=?");
-                statement1.setObject(1, discount);
-                statement1.setObject(2, oid);
-                int rst = statement1.executeUpdate();
-                return true;
-            }else {
+                statement1.setObject(2, discount);
+                statement1.setObject(3, oid);
+                statement1.setObject(4, itemCode);
 
-                return false;
-            }
+                int rst = statement1.executeUpdate();
+                if (rst > 0) {
+                    return true;
+                }
+
+
+
+
         }
 
         return false;
