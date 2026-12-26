@@ -215,7 +215,7 @@ public class OrderDetailsFormController implements Initializable {
         orderDetailList.remove(index);
 
 
-
+        calculateOrderTotal();
 
 
 
@@ -234,7 +234,7 @@ public class OrderDetailsFormController implements Initializable {
 
         orderDetailList.set(index,new OrderItemDetail(code,description,unitPrice,orderQty,discount));
 
-
+        calculateOrderTotal();
 
     }
 
