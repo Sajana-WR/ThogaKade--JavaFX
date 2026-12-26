@@ -132,12 +132,16 @@ public class OrderDetailsController implements OrderDetailsService{
                         statement.setObject(2, item.getItemCode());
                         statement.setObject(3, item.getOrderQty());
                         statement.setObject(4, item.getDiscount());
+
                         int rst = statement.executeUpdate();
+
+
 
                         if (rst <= 0) {
                             connection.rollback();
                             return false;
                         } else {
+
                             boolean isUpdated = updateStock(item.getItemCode(), item.getOrderQty(), connection);
                             if (!isUpdated) {
                                 connection.rollback();
@@ -246,9 +250,10 @@ public class OrderDetailsController implements OrderDetailsService{
 
 
 
-            PreparedStatement statement = connection.prepareStatement("UPDATE item set QtyOnHand=ABS(QtyOnHand-?) where ItemCode=?");
+            PreparedStatement statement = connection.prepareStatement("UPDATE item set QtyOnHand=ABS(QtyOnHand-?) where ItemCode=? and QtyOnHand>=?");
             statement.setObject(1,orderQty);
             statement.setObject(2,itemCode);
+            statement.setObject(3,orderQty);
             int rst = statement.executeUpdate();
             if(rst<=0){
 
